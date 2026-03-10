@@ -1,0 +1,1820 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>Swaram – Kudumbashree Digital Bridge</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Chettan+2:wght@400;600;700;800&family=Noto+Sans+Malayalam:wght@400;600;700&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&display=swap" rel="stylesheet">
+<style>
+/* ═══════════════════════════════════════════
+   SWARAM v3 · Buyer + Seller · Kerala Organic
+═══════════════════════════════════════════ */
+:root{
+  --forest:#0f3d1f; --jungle:#1a5c2e; --fern:#2d7d46;
+  --leaf:#4a9e62; --mint:#a8d5b5; --pale:#e4f2e8;
+  --turmeric:#e8960c; --mango:#f5a623; --papaya:#ff6b35; --saffron:#ffb347;
+  --upi:#097edd; --upi-lt:#e8f4fd;
+  --buyer:#5b21b6; --buyer-lt:#ede9fe; --buyer-mid:#7c3aed;
+  --cream:#fdf6e3; --parch:#f5e6c4; --sand:#ede0c4; --bark:#5c3d1e;
+  --text:#1a2e1a; --mid:#3a5a3a; --soft:#6b8c6b; --white:#fff;
+  --sh-sm:0 2px 12px rgba(15,61,31,0.1);
+  --sh:0 8px 32px rgba(15,61,31,0.14);
+  --sh-lg:0 20px 60px rgba(15,61,31,0.18);
+  --r:10px; --rm:16px; --rg:24px; --rl:32px; --rf:999px;
+}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;font-size:16px}
+body{font-family:'DM Sans',sans-serif;background:var(--cream);color:var(--text);min-height:100vh;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+body::before{content:'';position:fixed;inset:0;z-index:999;pointer-events:none;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");opacity:.4}
+
+/* ── VOICE TOAST ── */
+#vt{position:fixed;top:70px;left:50%;transform:translateX(-50%) translateY(-20px);z-index:9999;
+  background:var(--forest);color:#fff;padding:9px 18px;border-radius:var(--rf);
+  font-size:.8rem;font-weight:600;display:flex;align-items:center;gap:8px;
+  box-shadow:var(--sh-lg);opacity:0;transition:all .35s cubic-bezier(.22,1,.36,1);pointer-events:none;white-space:nowrap}
+#vt.show{opacity:1;transform:translateX(-50%) translateY(0)}
+#vt .vw{display:flex;gap:2px;align-items:center}
+#vt .vw span{display:block;width:3px;border-radius:3px;background:var(--mango);animation:vtw .7s ease-in-out infinite}
+#vt .vw span:nth-child(1){height:8px}.vw span:nth-child(2){height:14px;animation-delay:.1s}.vw span:nth-child(3){height:10px;animation-delay:.2s}
+@keyframes vtw{0%,100%{transform:scaleY(.4)}50%{transform:scaleY(1)}}
+
+/* ── MODAL ── */
+.overlay{position:fixed;inset:0;z-index:800;background:rgba(10,30,15,.78);backdrop-filter:blur(10px);
+  display:flex;align-items:center;justify-content:center;padding:20px;
+  opacity:0;transition:opacity .3s;pointer-events:none}
+.overlay.open{opacity:1;pointer-events:all}
+.mbox{background:#fff;border-radius:var(--rl);width:100%;max-width:420px;
+  box-shadow:var(--sh-lg);transform:scale(.92) translateY(20px);
+  transition:transform .35s cubic-bezier(.22,1,.36,1);overflow:hidden;max-height:90vh;overflow-y:auto}
+.overlay.open .mbox{transform:scale(1) translateY(0)}
+
+/* ── PAGE SYSTEM ── */
+.page{display:none;padding-top:62px;min-height:100vh;padding-bottom:80px}
+.page.on{display:block;animation:pi .45s cubic-bezier(.22,1,.36,1) both}
+@keyframes pi{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+.page.login-page{padding-top:0;padding-bottom:0;display:none;align-items:center;justify-content:center;flex-direction:column;background:linear-gradient(160deg,var(--forest) 0%,var(--jungle) 50%,var(--fern) 100%)}
+.page.login-page.on{display:flex}
+
+/* ── NAV ── */
+.nav{position:fixed;top:0;left:0;right:0;z-index:700;height:62px;
+  background:rgba(15,61,31,.97);backdrop-filter:blur(20px);
+  display:flex;align-items:center;justify-content:space-between;padding:0 16px;
+  border-bottom:1px solid rgba(255,255,255,.08);display:none}
+.nav.visible{display:flex}
+.nav-brand{display:flex;align-items:center;gap:10px;cursor:pointer}
+.nav-gem{width:36px;height:36px;background:linear-gradient(135deg,var(--turmeric),var(--papaya));
+  border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:18px;
+  box-shadow:0 4px 14px rgba(232,150,12,.45);animation:gb 4s ease-in-out infinite}
+@keyframes gb{0%,100%{transform:scale(1) rotate(0deg)}50%{transform:scale(1.06) rotate(2deg)}}
+.nav-text .t1{font-family:'Baloo Chettan 2',cursive;font-size:1.1rem;font-weight:800;color:#fff}
+.nav-text .t2{font-size:.58rem;font-weight:500;color:var(--mango);letter-spacing:1.5px;text-transform:uppercase}
+.nav-right{display:flex;align-items:center;gap:6px}
+.nav-pill{background:transparent;border:none;color:rgba(255,255,255,.55);
+  font-family:'DM Sans',sans-serif;font-size:.7rem;font-weight:600;
+  padding:5px 10px;border-radius:var(--rf);cursor:pointer;transition:all .25s}
+.nav-pill:hover{color:#fff;background:rgba(255,255,255,.1)}
+.nav-pill.on{color:#fff;background:rgba(255,255,255,.15)}
+.role-badge{padding:4px 10px;border-radius:var(--rf);font-size:.65rem;font-weight:800;letter-spacing:.5px;text-transform:uppercase}
+.role-badge.seller{background:rgba(232,150,12,.25);color:var(--mango)}
+.role-badge.buyer{background:rgba(124,58,237,.3);color:#c4b5fd}
+.nav-user{display:flex;align-items:center;gap:7px;background:rgba(255,255,255,.1);
+  border:1px solid rgba(255,255,255,.2);border-radius:var(--rf);padding:5px 12px 5px 6px;cursor:pointer;transition:all .2s}
+.nav-user:hover{background:rgba(255,255,255,.18)}
+.nav-av{width:28px;height:28px;border-radius:50%;background:linear-gradient(135deg,var(--fern),var(--turmeric));
+  display:flex;align-items:center;justify-content:center;font-size:14px}
+.nav-un{font-size:.72rem;font-weight:700;color:#fff;max-width:70px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+/* ── BOTTOM NAV ── */
+.bnav{position:fixed;bottom:0;left:0;right:0;z-index:700;background:#fff;
+  border-top:1.5px solid var(--sand);display:none;box-shadow:0 -8px 30px rgba(15,61,31,.1)}
+.bnav.visible{display:flex}
+.bnb{flex:1;background:none;border:none;padding:10px 0 8px;
+  display:flex;flex-direction:column;align-items:center;gap:3px;cursor:pointer;transition:all .2s;position:relative}
+.bnb .bi{font-size:22px;transition:transform .2s}
+.bnb .bl{font-size:.58rem;font-weight:700;color:var(--soft);letter-spacing:.5px;transition:color .2s;font-family:'DM Sans',sans-serif}
+.bnb.on .bl{color:var(--jungle)}
+.bnb.on .bi{transform:scale(1.15) translateY(-1px)}
+.bnb.on::before{content:'';position:absolute;top:0;left:50%;transform:translateX(-50%);
+  width:32px;height:3px;background:linear-gradient(90deg,var(--fern),var(--turmeric));border-radius:0 0 6px 6px}
+
+/* ════════════════════════
+   LOGIN
+════════════════════════ */
+.login-logo{text-align:center;margin-bottom:30px;position:relative;z-index:1}
+.login-gem{width:68px;height:68px;border-radius:20px;
+  background:linear-gradient(135deg,var(--turmeric),var(--papaya));
+  display:flex;align-items:center;justify-content:center;font-size:34px;
+  margin:0 auto 14px;box-shadow:0 12px 40px rgba(232,150,12,.5);animation:gb 3s ease-in-out infinite}
+.login-logo h1{font-family:'Baloo Chettan 2',cursive;font-size:2.2rem;font-weight:800;color:#fff;line-height:1}
+.login-logo .sub{font-family:'Noto Sans Malayalam',sans-serif;font-size:.88rem;color:rgba(255,255,255,.7);margin-top:6px}
+.login-card{background:#fff;border-radius:var(--rl);padding:28px 24px;width:100%;max-width:380px;
+  box-shadow:0 32px 80px rgba(0,0,0,.3);position:relative;z-index:1;margin:0 20px 20px}
+
+/* Role picker */
+.role-picker{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:24px}
+.role-card{border-radius:var(--rg);padding:20px 14px;text-align:center;cursor:pointer;
+  border:2px solid var(--sand);background:var(--cream);transition:all .25s;position:relative;overflow:hidden}
+.role-card:hover{transform:translateY(-3px);box-shadow:var(--sh)}
+.role-card.seller-card:hover,.role-card.seller-card.sel{border-color:var(--turmeric);background:rgba(232,150,12,.07)}
+.role-card.buyer-card:hover,.role-card.buyer-card.sel{border-color:var(--buyer-mid);background:var(--buyer-lt)}
+.role-card .rc-ico{font-size:2.2rem;margin-bottom:10px}
+.role-card .rc-title{font-family:'Baloo Chettan 2',cursive;font-size:1rem;font-weight:800;color:var(--forest);margin-bottom:3px}
+.role-card .rc-ml{font-family:'Noto Sans Malayalam',sans-serif;font-size:.72rem;color:var(--turmeric);font-weight:600;margin-bottom:6px}
+.role-card .rc-desc{font-size:.75rem;color:var(--soft);line-height:1.5}
+.role-card .sel-check{position:absolute;top:10px;right:10px;width:22px;height:22px;border-radius:50%;
+  background:var(--fern);color:#fff;display:none;align-items:center;justify-content:center;font-size:12px}
+.role-card.sel .sel-check{display:flex}
+.role-card.buyer-card.sel .sel-check{background:var(--buyer-mid)}
+
+.tabs{display:flex;gap:0;background:var(--pale);border-radius:var(--rm);padding:4px;margin-bottom:20px}
+.tab{flex:1;padding:9px;border-radius:var(--r);border:none;background:transparent;
+  font-family:'DM Sans',sans-serif;font-size:.83rem;font-weight:700;color:var(--soft);cursor:pointer;transition:all .25s}
+.tab.on{background:#fff;color:var(--forest);box-shadow:var(--sh-sm)}
+
+.fg{margin-bottom:14px}
+.fg label{display:block;font-size:.72rem;font-weight:700;color:var(--mid);margin-bottom:6px}
+.fg label .ml{font-family:'Noto Sans Malayalam',sans-serif;color:var(--turmeric)}
+.fg input{width:100%;padding:12px 14px;border:2px solid var(--sand);border-radius:var(--rm);
+  font-family:'DM Sans',sans-serif;font-size:1rem;font-weight:500;color:var(--text);
+  background:var(--cream);outline:none;transition:all .2s}
+.fg input:focus{border-color:var(--fern);background:#fff;box-shadow:0 0 0 4px rgba(45,125,70,.1)}
+
+.voice-hint{background:var(--pale);border-radius:var(--rm);padding:12px 14px;
+  display:flex;align-items:center;gap:10px;margin-bottom:16px;border-left:3px solid var(--leaf)}
+.vh-txt{font-size:.77rem;color:var(--mid);flex:1;line-height:1.5}
+.vlr-mic,.uvr-mic,.svr-mic{width:40px;height:40px;border-radius:50%;border:none;
+  background:linear-gradient(135deg,var(--fern),var(--forest));
+  display:flex;align-items:center;justify-content:center;font-size:18px;cursor:pointer;
+  transition:all .3s;box-shadow:0 4px 14px rgba(45,125,70,.35);flex-shrink:0}
+.vlr-mic:hover,.uvr-mic:hover,.svr-mic:hover{transform:scale(1.08)}
+.vlr-mic.active,.uvr-mic.active,.svr-mic.active{background:linear-gradient(135deg,#c0392b,#e74c3c);animation:mb .8s infinite}
+@keyframes mb{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
+
+.btn-main{width:100%;padding:15px;background:linear-gradient(135deg,var(--fern),var(--forest));
+  color:#fff;border:none;border-radius:var(--rm);font-family:'Baloo Chettan 2',cursive;
+  font-size:1.05rem;font-weight:800;cursor:pointer;transition:all .3s;
+  box-shadow:0 6px 20px rgba(45,125,70,.35);margin-bottom:14px;display:flex;align-items:center;justify-content:center;gap:8px}
+.btn-main:hover{transform:translateY(-2px);box-shadow:0 10px 28px rgba(45,125,70,.45)}
+.btn-main.orange{background:linear-gradient(135deg,var(--turmeric),var(--papaya));box-shadow:0 6px 20px rgba(255,107,53,.35)}
+.btn-main.orange:hover{box-shadow:0 10px 28px rgba(255,107,53,.45)}
+.btn-main.purple{background:linear-gradient(135deg,var(--buyer),var(--buyer-mid));box-shadow:0 6px 20px rgba(91,33,182,.35)}
+
+.divider-or{display:flex;align-items:center;gap:10px;margin:14px 0}
+.divider-or span{flex:1;height:1px;background:var(--sand)}
+.divider-or em{font-size:.72rem;color:var(--soft);font-style:normal}
+
+.demo-btn{display:flex;align-items:center;gap:10px;padding:10px 14px;border-radius:var(--rm);
+  border:1.5px solid var(--sand);background:var(--cream);cursor:pointer;transition:all .2s;margin-bottom:8px;width:100%}
+.demo-btn:hover{border-color:var(--leaf);background:var(--pale)}
+.du-av{width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:18px}
+.du-info{flex:1;text-align:left}
+.du-name{font-weight:700;font-size:.85rem;color:var(--forest)}
+.du-role{font-size:.72rem;color:var(--soft)}
+
+/* ════════════════════════
+   SELLER PAGES
+════════════════════════ */
+.s-wrap{padding:20px;max-width:600px;margin:0 auto}
+
+/* seller banner */
+.s-banner{background:linear-gradient(135deg,var(--forest),var(--fern));
+  border-radius:var(--rl);padding:24px;color:#fff;margin-bottom:18px;position:relative;overflow:hidden}
+.s-banner::after{content:'🌾';position:absolute;right:20px;bottom:8px;font-size:52px;opacity:.18}
+.s-banner h2{font-family:'Baloo Chettan 2',cursive;font-size:1.4rem;font-weight:800;margin-bottom:3px}
+.s-banner .sml{font-family:'Noto Sans Malayalam',sans-serif;font-size:.82rem;opacity:.8}
+.s-banner .sdate{font-size:.76rem;opacity:.6;margin-top:8px}
+
+/* stats row */
+.stats-row{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:18px}
+.stat-card{background:#fff;border-radius:var(--rg);padding:16px 12px;text-align:center;box-shadow:var(--sh-sm)}
+.stat-card .sv{font-family:'Baloo Chettan 2',cursive;font-size:1.5rem;font-weight:800;color:var(--forest)}
+.stat-card .sl{font-size:.68rem;color:var(--soft);font-weight:600;text-transform:uppercase;letter-spacing:.5px;margin-top:2px}
+
+/* voice card */
+.voice-card{background:#fff;border-radius:var(--rg);padding:24px 20px;text-align:center;
+  box-shadow:var(--sh);margin-bottom:16px;border:1.5px solid var(--pale);position:relative;overflow:hidden}
+.voice-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;
+  background:linear-gradient(90deg,var(--fern),var(--turmeric),var(--papaya));border-radius:var(--rg) var(--rg) 0 0}
+.vc-h{font-weight:700;color:var(--forest);font-size:.95rem;margin-bottom:3px}
+.vc-ml{font-family:'Noto Sans Malayalam',sans-serif;font-size:.76rem;color:var(--turmeric);margin-bottom:8px;font-weight:600}
+.vc-hint{font-size:.75rem;color:var(--soft);background:var(--pale);padding:8px 12px;
+  border-radius:var(--rm);margin-bottom:18px;line-height:1.55;border-left:3px solid var(--leaf)}
+.mic-ring{position:relative;width:100px;height:100px;margin:0 auto 14px}
+.mic-outer{position:absolute;inset:-8px;border-radius:50%;border:2px solid rgba(45,125,70,.2);animation:rs 6s linear infinite}
+@keyframes rs{to{transform:rotate(360deg)}}
+.mic-outer.active{border-color:rgba(231,76,60,.4);animation:rp 1s ease-in-out infinite}
+@keyframes rp{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.08);opacity:.7}}
+.mic-btn{position:relative;z-index:1;width:100px;height:100px;border-radius:50%;
+  background:linear-gradient(145deg,var(--fern),var(--forest));border:none;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;font-size:40px;
+  box-shadow:0 10px 35px rgba(45,125,70,.45),inset 0 1px 0 rgba(255,255,255,.15);
+  transition:all .3s cubic-bezier(.34,1.56,.64,1)}
+.mic-btn:hover{transform:scale(1.07)}
+.mic-btn.active{background:linear-gradient(145deg,#c0392b,#e74c3c);box-shadow:0 10px 35px rgba(231,76,60,.5);animation:mb .8s ease-in-out infinite}
+.mic-st{font-size:.8rem;color:var(--soft);min-height:20px;transition:color .2s}
+.mic-st.live{color:#e74c3c;font-weight:700}
+.transcript{margin-top:12px;background:var(--pale);border-radius:var(--rm);padding:12px 14px;
+  text-align:left;font-size:.88rem;color:var(--forest);min-height:46px;line-height:1.6;
+  border-left:3px solid var(--leaf);transition:all .3s}
+.waves{display:none;gap:3px;align-items:center;justify-content:center;height:26px;margin:8px 0}
+.waves.show{display:flex}
+.wb{width:4px;border-radius:4px;background:linear-gradient(var(--leaf),var(--turmeric));animation:sw .8s ease-in-out infinite}
+.wb:nth-child(1){height:12px}.wb:nth-child(2){height:22px;animation-delay:.1s}.wb:nth-child(3){height:28px;animation-delay:.2s}
+.wb:nth-child(4){height:22px;animation-delay:.3s}.wb:nth-child(5){height:14px;animation-delay:.4s}
+.wb:nth-child(6){height:24px;animation-delay:.15s}.wb:nth-child(7){height:16px;animation-delay:.25s}
+@keyframes sw{0%,100%{transform:scaleY(.4)}50%{transform:scaleY(1)}}
+
+/* manual entry */
+.manual-card{background:#fff;border-radius:var(--rg);padding:20px;box-shadow:var(--sh-sm);margin-bottom:16px;border:1.5px solid var(--sand)}
+.mc-lbl{font-size:.76rem;font-weight:700;color:var(--soft);text-transform:uppercase;letter-spacing:.8px;margin-bottom:12px;display:flex;align-items:center;gap:8px}
+.mc-lbl span{flex:1;height:1px;background:var(--sand)}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}
+.form-row.one{grid-template-columns:1fr}
+.inp{margin-bottom:0}
+.inp label{display:block;font-size:.7rem;font-weight:700;color:var(--mid);margin-bottom:5px}
+.inp label .ml{font-family:'Noto Sans Malayalam',sans-serif;color:var(--turmeric)}
+.inp input,.inp select{width:100%;padding:11px 13px;border:2px solid var(--sand);border-radius:var(--rm);
+  font-family:'DM Sans',sans-serif;font-size:.95rem;font-weight:600;color:var(--text);
+  background:var(--cream);outline:none;transition:all .2s;appearance:none}
+.inp input:focus,.inp select:focus{border-color:var(--fern);background:#fff;box-shadow:0 0 0 4px rgba(45,125,70,.1)}
+
+/* results */
+.results{display:none;margin-bottom:16px}
+.results.show{display:block;animation:ri .5s cubic-bezier(.22,1,.36,1) both}
+@keyframes ri{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
+.res-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}
+.res-card{background:#fff;border-radius:var(--rg);padding:18px 14px;text-align:center;box-shadow:var(--sh);position:relative;overflow:hidden}
+.res-card::after{content:'';position:absolute;bottom:0;left:0;right:0;height:4px}
+.res-card.rev::after{background:linear-gradient(90deg,var(--fern),var(--leaf))}
+.res-card.pro::after{background:linear-gradient(90deg,var(--turmeric),var(--papaya))}
+.rc-l{font-size:.64rem;font-weight:700;color:var(--soft);text-transform:uppercase;letter-spacing:.8px;margin-bottom:6px}
+.rc-v{font-family:'Baloo Chettan 2',cursive;font-size:1.8rem;font-weight:800;line-height:1}
+.res-card.rev .rc-v{color:var(--forest)}.res-card.pro .rc-v{color:var(--turmeric)}
+.rc-ml{font-family:'Noto Sans Malayalam',sans-serif;font-size:.66rem;color:var(--soft);margin-top:4px}
+.sum-card{background:linear-gradient(135deg,var(--pale),#fff);border:1.5px solid var(--mint);border-radius:var(--rg);padding:18px;margin-bottom:12px}
+.sum-head{font-weight:800;color:var(--forest);font-size:.88rem;margin-bottom:12px;display:flex;align-items:center;justify-content:space-between}
+.sum-row{display:flex;justify-content:space-between;align-items:center;padding:7px 0;border-bottom:1px dashed var(--mint);font-size:.84rem}
+.sum-row:last-child{border-bottom:none}
+.sk{color:var(--mid)}.sv2{font-weight:800;color:var(--forest)}
+.spk-btn{display:inline-flex;align-items:center;gap:5px;background:var(--pale);border:1.5px solid var(--mint);
+  border-radius:var(--rf);padding:6px 12px;font-size:.72rem;font-weight:700;color:var(--forest);cursor:pointer;transition:all .2s}
+.spk-btn:hover{background:var(--mint)}
+.spk-btn.speaking{background:var(--forest);color:#fff;border-color:var(--forest)}
+.wa-btn{display:flex;align-items:center;justify-content:center;gap:9px;width:100%;padding:15px;
+  background:#25D366;color:#fff;border:none;border-radius:var(--rm);text-decoration:none;
+  font-family:'Baloo Chettan 2',cursive;font-size:1rem;font-weight:800;cursor:pointer;
+  transition:all .3s;box-shadow:0 6px 22px rgba(37,211,102,.38)}
+.wa-btn:hover{transform:translateY(-2px);box-shadow:0 10px 30px rgba(37,211,102,.5)}
+
+/* earnings */
+.earn-btn{width:100%;padding:15px;background:linear-gradient(135deg,var(--turmeric),var(--saffron));
+  color:#fff;border:none;border-radius:var(--rm);font-family:'Baloo Chettan 2',cursive;
+  font-size:1rem;font-weight:800;cursor:pointer;transition:all .3s;
+  box-shadow:0 6px 20px rgba(232,150,12,.38);display:flex;align-items:center;justify-content:center;gap:8px;margin-bottom:14px}
+.earn-btn:hover{transform:translateY(-2px)}
+.earn-card{background:#fff;border-radius:var(--rg);padding:20px;box-shadow:var(--sh);margin-bottom:16px;display:none}
+.earn-card.show{display:block;animation:ri .4s cubic-bezier(.22,1,.36,1) both}
+.et{font-family:'Baloo Chettan 2',cursive;font-size:1rem;font-weight:800;color:var(--forest);margin-bottom:3px;display:flex;align-items:center;justify-content:space-between}
+.eml{font-family:'Noto Sans Malayalam',sans-serif;font-size:.74rem;color:var(--turmeric);margin-bottom:16px}
+.eb-row{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.eb-day{width:36px;font-size:.74rem;font-weight:800;color:var(--mid);flex-shrink:0;line-height:1.2}
+.eb-day .dm{font-family:'Noto Sans Malayalam',sans-serif;font-size:.58rem;color:var(--turmeric)}
+.eb-track{flex:1;height:30px;background:var(--pale);border-radius:8px;overflow:hidden}
+.eb-fill{height:100%;border-radius:8px;width:0;display:flex;align-items:center;justify-content:flex-end;
+  padding-right:8px;font-size:.72rem;font-weight:800;color:#fff;
+  transition:width 1.2s cubic-bezier(.22,1,.36,1);white-space:nowrap}
+.eb-fill.hi{background:linear-gradient(90deg,var(--fern),var(--leaf))}
+.eb-fill.med{background:linear-gradient(90deg,var(--turmeric),var(--mango))}
+.eb-fill.lo{background:linear-gradient(90deg,var(--bark),#8B6340)}
+.ef{margin-top:14px;padding-top:12px;border-top:2px dashed var(--sand);display:flex;justify-content:space-between;align-items:center}
+.efl{font-size:.84rem;font-weight:600;color:var(--mid)}
+.efv{font-family:'Baloo Chettan 2',cursive;font-size:1.35rem;font-weight:800;color:var(--forest)}
+
+/* ── MY PRODUCTS (Seller) ── */
+.my-products-section{margin-bottom:18px}
+.sec-title{font-family:'Baloo Chettan 2',cursive;font-size:1.05rem;font-weight:800;
+  color:var(--forest);margin-bottom:12px;display:flex;align-items:center;justify-content:space-between}
+.add-product-btn{display:flex;align-items:center;gap:6px;background:var(--fern);color:#fff;
+  border:none;border-radius:var(--rf);padding:8px 14px;font-size:.78rem;font-weight:700;cursor:pointer;transition:all .2s;font-family:'DM Sans',sans-serif}
+.add-product-btn:hover{background:var(--forest)}
+.my-products-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.my-prod-card{background:#fff;border-radius:var(--rg);overflow:hidden;box-shadow:var(--sh-sm);
+  border:1.5px solid var(--sand);transition:all .3s;position:relative}
+.my-prod-card:hover{box-shadow:var(--sh);transform:translateY(-3px)}
+.mpc-img{width:100%;height:120px;object-fit:cover;display:block}
+.mpc-img-placeholder{width:100%;height:120px;display:flex;align-items:center;justify-content:center;
+  font-size:3rem;background:linear-gradient(135deg,var(--pale),var(--parch))}
+.mpc-body{padding:10px 12px}
+.mpc-name{font-weight:800;font-size:.88rem;color:var(--forest);margin-bottom:2px}
+.mpc-price{font-family:'Baloo Chettan 2',cursive;font-size:1rem;font-weight:800;color:var(--turmeric)}
+.mpc-stock{font-size:.72rem;color:var(--soft);margin-top:2px}
+.mpc-actions{display:flex;gap:6px;margin-top:8px}
+.mpc-act{flex:1;padding:6px;border-radius:var(--r);border:none;font-size:.72rem;font-weight:700;cursor:pointer;transition:all .2s;font-family:'DM Sans',sans-serif}
+.mpc-act.edit{background:var(--pale);color:var(--forest)}
+.mpc-act.edit:hover{background:var(--mint)}
+.mpc-act.del{background:rgba(255,107,53,.1);color:var(--papaya)}
+.mpc-act.del:hover{background:rgba(255,107,53,.2)}
+.mpc-badge{position:absolute;top:8px;left:8px;background:var(--fern);color:#fff;
+  border-radius:var(--rf);padding:3px 8px;font-size:.62rem;font-weight:800}
+.mpc-badge.out{background:var(--papaya)}
+
+/* ── ADD PRODUCT MODAL ── */
+.modal-header{background:linear-gradient(135deg,var(--fern),var(--forest));padding:24px;color:#fff}
+.modal-header h3{font-family:'Baloo Chettan 2',cursive;font-size:1.25rem;font-weight:800}
+.modal-header p{font-size:.8rem;opacity:.8;margin-top:3px}
+.modal-body{padding:22px}
+.img-picker{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:16px}
+.img-opt{border-radius:var(--rm);overflow:hidden;cursor:pointer;border:2.5px solid transparent;transition:all .2s;aspect-ratio:1}
+.img-opt:hover{border-color:var(--leaf)}
+.img-opt.sel{border-color:var(--fern);box-shadow:0 0 0 2px var(--fern)}
+.img-opt img{width:100%;height:100%;object-fit:cover;display:block}
+.img-opt .emoji-opt{width:100%;height:100%;display:flex;align-items:center;justify-content:center;
+  font-size:2.4rem;background:linear-gradient(135deg,var(--pale),var(--parch))}
+.modal-close{width:100%;padding:13px;background:var(--forest);color:#fff;border:none;border-radius:var(--rm);
+  font-family:'Baloo Chettan 2',cursive;font-size:.98rem;font-weight:800;cursor:pointer;transition:all .2s}
+.modal-close:hover{background:var(--fern)}
+.modal-close.cancel{background:var(--sand);color:var(--mid);margin-bottom:10px}
+.modal-close.cancel:hover{background:var(--parch)}
+
+/* ════════════════════════
+   BUYER PAGES
+════════════════════════ */
+/* Buyer header banner */
+.b-banner{background:linear-gradient(135deg,var(--buyer),var(--buyer-mid));
+  border-radius:var(--rl);padding:24px;color:#fff;margin-bottom:18px;position:relative;overflow:hidden}
+.b-banner::before{content:'';position:absolute;top:-40px;right:-40px;width:160px;height:160px;border-radius:50%;background:rgba(255,255,255,.08)}
+.b-banner::after{content:'🛒';position:absolute;right:20px;bottom:8px;font-size:52px;opacity:.18}
+.b-banner h2{font-family:'Baloo Chettan 2',cursive;font-size:1.35rem;font-weight:800;margin-bottom:2px}
+.b-banner .bml{font-family:'Noto Sans Malayalam',sans-serif;font-size:.8rem;opacity:.85}
+.b-banner .bsearch{display:flex;align-items:center;gap:8px;margin-top:14px;
+  background:rgba(255,255,255,.15);border-radius:var(--rf);padding:10px 14px;
+  border:1px solid rgba(255,255,255,.25)}
+.b-banner .bsearch input{background:transparent;border:none;outline:none;color:#fff;
+  font-family:'DM Sans',sans-serif;font-size:.9rem;font-weight:500;flex:1}
+.b-banner .bsearch input::placeholder{color:rgba(255,255,255,.65)}
+.b-banner .bsearch .bs-mic{background:transparent;border:none;font-size:20px;cursor:pointer;flex-shrink:0}
+.b-banner .bsearch .bs-mic.active{animation:mb .8s infinite}
+
+/* categories */
+.cat-scroll{display:flex;gap:10px;overflow-x:auto;padding-bottom:8px;margin-bottom:18px;-webkit-overflow-scrolling:touch}
+.cat-scroll::-webkit-scrollbar{display:none}
+.cat-chip-b{display:flex;flex-direction:column;align-items:center;gap:4px;
+  padding:10px 14px;border-radius:var(--rg);border:1.5px solid var(--sand);
+  background:#fff;cursor:pointer;transition:all .2s;flex-shrink:0;min-width:64px}
+.cat-chip-b:hover{border-color:var(--buyer-mid);transform:translateY(-2px)}
+.cat-chip-b.on{background:var(--buyer-lt);border-color:var(--buyer-mid)}
+.cat-chip-b .cc-ico{font-size:1.5rem}
+.cat-chip-b .cc-lbl{font-size:.65rem;font-weight:700;color:var(--mid);white-space:nowrap}
+.cat-chip-b.on .cc-lbl{color:var(--buyer-mid)}
+
+/* product grid (buyer) */
+.prod-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:20px}
+.prod-card{background:#fff;border-radius:var(--rg);overflow:hidden;box-shadow:var(--sh-sm);
+  cursor:pointer;transition:all .3s;border:1.5px solid transparent}
+.prod-card:hover{box-shadow:var(--sh);transform:translateY(-4px);border-color:var(--buyer-mid)}
+.pc-img-wrap{position:relative;width:100%;height:140px;overflow:hidden}
+.pc-img-wrap img, .pc-img-wrap-img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .4s}
+.prod-card:hover .pc-img-wrap img,.prod-card:hover .pc-img-wrap-img{transform:scale(1.06)}
+.pc-img-ph{width:100%;height:140px;display:flex;align-items:center;justify-content:center;
+  font-size:3.5rem;background:linear-gradient(135deg,var(--pale),var(--parch))}
+.pc-badge{position:absolute;top:8px;left:8px;border-radius:var(--rf);padding:3px 8px;font-size:.6rem;font-weight:800}
+.pc-badge.fresh{background:var(--fern);color:#fff}
+.pc-badge.organic{background:var(--turmeric);color:#fff}
+.pc-badge.hot{background:var(--papaya);color:#fff}
+.pc-fav{position:absolute;top:8px;right:8px;width:30px;height:30px;border-radius:50%;
+  background:rgba(255,255,255,.9);border:none;font-size:15px;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;transition:all .2s}
+.pc-fav:hover{transform:scale(1.15)}
+.pc-body{padding:12px}
+.pc-name{font-weight:800;font-size:.88rem;color:var(--forest);margin-bottom:2px}
+.pc-seller{font-size:.7rem;color:var(--soft);margin-bottom:6px;display:flex;align-items:center;gap:4px}
+.pc-price{font-family:'Baloo Chettan 2',cursive;font-size:1.1rem;font-weight:800;color:var(--turmeric)}
+.pc-qty{font-size:.7rem;color:var(--soft);margin-top:2px}
+.pc-add{width:100%;margin-top:8px;padding:8px;background:linear-gradient(135deg,var(--buyer),var(--buyer-mid));
+  color:#fff;border:none;border-radius:var(--r);font-family:'DM Sans',sans-serif;
+  font-size:.78rem;font-weight:700;cursor:pointer;transition:all .2s;display:flex;align-items:center;justify-content:center;gap:6px}
+.pc-add:hover{opacity:.88}
+.pc-add.added{background:linear-gradient(135deg,var(--fern),var(--forest))}
+
+/* Cart */
+.cart-bar{position:fixed;bottom:72px;left:50%;transform:translateX(-50%);z-index:600;
+  background:var(--buyer-mid);color:#fff;border-radius:var(--rf);padding:12px 24px;
+  display:none;align-items:center;gap:12px;box-shadow:var(--sh-lg);cursor:pointer;transition:all .3s;white-space:nowrap}
+.cart-bar.visible{display:flex;animation:pi .3s both}
+.cart-bar:hover{transform:translateX(-50%) translateY(-2px)}
+.cart-count{background:var(--papaya);border-radius:50%;width:24px;height:24px;
+  display:flex;align-items:center;justify-content:center;font-size:.75rem;font-weight:800}
+.cart-lbl{font-weight:700;font-size:.88rem}
+.cart-total{font-family:'Baloo Chettan 2',cursive;font-size:1rem;font-weight:800;margin-left:auto}
+
+/* Cart modal */
+.cart-item{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--sand)}
+.cart-item:last-child{border-bottom:none}
+.ci-img{width:50px;height:50px;border-radius:var(--rm);object-fit:cover;flex-shrink:0}
+.ci-img-ph{width:50px;height:50px;border-radius:var(--rm);background:var(--pale);
+  display:flex;align-items:center;justify-content:center;font-size:1.6rem;flex-shrink:0}
+.ci-info{flex:1}
+.ci-name{font-weight:700;font-size:.88rem;color:var(--forest)}
+.ci-price{font-size:.8rem;color:var(--turmeric);font-weight:700}
+.ci-qty-row{display:flex;align-items:center;gap:8px;margin-top:6px}
+.qty-btn{width:26px;height:26px;border-radius:50%;border:1.5px solid var(--sand);
+  background:#fff;font-size:1rem;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;line-height:1;color:var(--forest)}
+.qty-btn:hover{background:var(--pale)}
+.qty-val{font-weight:800;font-size:.9rem;min-width:20px;text-align:center}
+.ci-del{background:none;border:none;font-size:1.2rem;cursor:pointer;opacity:.6;transition:opacity .2s}
+.ci-del:hover{opacity:1}
+
+/* ── UPI PAGE ── */
+.upi-wrap{padding:20px;max-width:560px;margin:0 auto}
+.upi-banner{background:linear-gradient(135deg,var(--upi),#0563b8);
+  border-radius:var(--rl);padding:24px;color:#fff;margin-bottom:18px;position:relative;overflow:hidden}
+.upi-banner::before{content:'';position:absolute;top:-40px;right:-40px;width:160px;height:160px;border-radius:50%;background:rgba(255,255,255,.08)}
+.upi-banner::after{content:'💳';position:absolute;right:20px;bottom:8px;font-size:52px;opacity:.18}
+.ub-h{font-family:'Baloo Chettan 2',cursive;font-size:1.35rem;font-weight:800;margin-bottom:2px}
+.ub-ml{font-family:'Noto Sans Malayalam',sans-serif;font-size:.8rem;opacity:.85}
+.ub-id{margin-top:14px;background:rgba(255,255,255,.15);border-radius:var(--rm);
+  padding:9px 13px;display:flex;align-items:center;gap:8px;font-size:.82rem}
+.upi-sec-h{font-family:'Baloo Chettan 2',cursive;font-size:1rem;font-weight:800;
+  color:var(--forest);margin-bottom:8px;display:flex;align-items:center;gap:8px}
+.upi-sec-h .ml{font-family:'Noto Sans Malayalam',sans-serif;font-size:.75rem;color:var(--turmeric);font-weight:600}
+.upi-card{background:#fff;border-radius:var(--rg);padding:18px;box-shadow:var(--sh-sm);border:1.5px solid var(--sand);margin-bottom:14px}
+.qa-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-bottom:14px}
+.qa{padding:12px 6px;border-radius:var(--rm);border:2px solid var(--sand);background:var(--cream);
+  font-family:'Baloo Chettan 2',cursive;font-size:.95rem;font-weight:800;color:var(--forest);
+  cursor:pointer;text-align:center;transition:all .2s}
+.qa:hover{border-color:var(--upi);background:var(--upi-lt);color:var(--upi)}
+.qa.sel{border-color:var(--upi);background:var(--upi);color:#fff;box-shadow:0 4px 14px rgba(9,126,221,.35)}
+.ufg{margin-bottom:12px}
+.ufg label{display:block;font-size:.7rem;font-weight:700;color:var(--mid);margin-bottom:5px}
+.ufg input{width:100%;padding:11px 13px;border:2px solid var(--sand);border-radius:var(--rm);
+  font-family:'DM Sans',sans-serif;font-size:.95rem;font-weight:600;color:var(--text);
+  background:var(--cream);outline:none;transition:all .2s}
+.ufg input:focus{border-color:var(--upi);background:#fff;box-shadow:0 0 0 4px rgba(9,126,221,.1)}
+.upi-apps{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin-bottom:14px}
+.upi-app{display:flex;flex-direction:column;align-items:center;gap:5px;padding:11px 6px;
+  border-radius:var(--rm);border:2px solid var(--sand);background:var(--cream);cursor:pointer;transition:all .2s}
+.upi-app:hover{border-color:var(--upi);transform:translateY(-2px)}
+.upi-app.sel{border-color:var(--upi);background:var(--upi-lt)}
+.upi-app .ui{font-size:26px}.upi-app .un{font-size:.62rem;font-weight:700;color:var(--mid);text-align:center}
+.btn-pay{width:100%;padding:16px;background:linear-gradient(135deg,var(--upi),#0563b8);
+  color:#fff;border:none;border-radius:var(--rm);font-family:'Baloo Chettan 2',cursive;
+  font-size:1.05rem;font-weight:800;cursor:pointer;transition:all .3s;
+  box-shadow:0 6px 22px rgba(9,126,221,.4);display:flex;align-items:center;justify-content:center;gap:8px;margin-bottom:12px}
+.btn-pay:hover{transform:translateY(-2px);box-shadow:0 10px 30px rgba(9,126,221,.5)}
+.uvr{background:var(--upi-lt);border-radius:var(--rm);padding:12px 14px;display:flex;align-items:center;gap:10px;border-left:3px solid var(--upi);margin-bottom:12px}
+.uvr-t{flex:1;font-size:.76rem;color:var(--mid);line-height:1.5}
+.uvr-mic{background:linear-gradient(135deg,var(--upi),#0563b8);box-shadow:0 4px 14px rgba(9,126,221,.35)}
+.qr-card{background:#fff;border-radius:var(--rg);padding:22px;text-align:center;box-shadow:var(--sh-sm);border:1.5px solid var(--sand);margin-bottom:14px}
+.qr-box{width:150px;height:150px;margin:14px auto;background:#fff;border:3px solid var(--forest);
+  border-radius:var(--rm);display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
+.qr-grid{position:absolute;inset:8px;display:grid;grid-template-columns:repeat(7,1fr);gap:2px}
+.qr-cell{border-radius:1px}
+.txn-list{display:flex;flex-direction:column;gap:9px}
+.txn-row{display:flex;align-items:center;gap:10px;padding:12px;border-radius:var(--rm);
+  background:var(--cream);border:1.5px solid var(--sand);transition:all .2s}
+.txn-row:hover{border-color:var(--mint);background:var(--pale)}
+.txn-ico{width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0}
+.txn-ico.cr{background:rgba(74,158,98,.15)}.txn-ico.dr{background:rgba(232,150,12,.12)}
+.txn-info{flex:1}
+.txn-name{font-weight:700;font-size:.86rem;color:var(--forest)}
+.txn-note{font-size:.72rem;color:var(--soft);margin-top:1px}
+.txn-amt{font-family:'Baloo Chettan 2',cursive;font-size:1.05rem;font-weight:800}
+.txn-amt.cr{color:var(--fern)}.txn-amt.dr{color:var(--papaya)}
+.txn-time{font-size:.66rem;color:var(--soft)}
+
+/* Pay success modal */
+.pay-mh{background:linear-gradient(135deg,var(--fern),var(--forest));padding:28px 22px;text-align:center;color:#fff}
+.pay-ico{font-size:52px;margin-bottom:10px;animation:bi .5s cubic-bezier(.34,1.56,.64,1) both}
+@keyframes bi{from{transform:scale(0);opacity:0}to{transform:scale(1);opacity:1}}
+.pay-mh h3{font-family:'Baloo Chettan 2',cursive;font-size:1.4rem;font-weight:800}
+.pay-mb{padding:22px}
+.pdr{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px dashed var(--sand);font-size:.86rem}
+.pdr:last-of-type{border-bottom:none}
+.pdk{color:var(--mid)}.pdv{font-weight:800;color:var(--forest)}
+
+/* ── SHARE PAGE ── */
+.share-wrap{padding:20px;max-width:580px;margin:0 auto}
+.share-banner{background:linear-gradient(135deg,var(--papaya),var(--turmeric));border-radius:var(--rl);padding:24px;color:#fff;margin-bottom:18px;position:relative;overflow:hidden}
+.share-banner::after{content:'🛍️';position:absolute;right:20px;bottom:8px;font-size:52px;opacity:.18}
+.share-form{background:#fff;border-radius:var(--rg);padding:20px;box-shadow:var(--sh-sm);border:1.5px solid var(--sand);margin-bottom:16px}
+.sf-l{font-size:.7rem;font-weight:700;color:var(--mid);text-transform:uppercase;letter-spacing:.8px;margin-top:14px;margin-bottom:6px}
+.sf-l:first-child{margin-top:0}
+.share-form input,.share-form textarea{width:100%;padding:11px 13px;border:2px solid var(--sand);border-radius:var(--rm);font-family:'DM Sans',sans-serif;font-size:.92rem;font-weight:500;color:var(--text);background:var(--cream);outline:none;transition:all .2s}
+.share-form input:focus,.share-form textarea:focus{border-color:var(--papaya);background:#fff}
+.share-form textarea{resize:vertical;min-height:66px}
+.chips{display:flex;flex-wrap:wrap;gap:7px}
+.chip{padding:6px 12px;border-radius:var(--rf);border:1.5px solid var(--sand);background:var(--cream);cursor:pointer;font-size:.76rem;font-weight:600;color:var(--mid);transition:all .2s}
+.chip.on{background:var(--papaya);border-color:var(--papaya);color:#fff}
+.wa-prev{background:#e7f9ef;border:1.5px solid #25D366;border-radius:var(--rg);padding:16px;margin-bottom:14px}
+.wap-h{font-size:.68rem;font-weight:800;color:#128C7E;text-transform:uppercase;letter-spacing:1.2px;margin-bottom:9px;display:flex;align-items:center;gap:6px}
+.wap-bubble{background:#fff;border-radius:0 14px 14px 14px;padding:12px 13px;box-shadow:0 2px 8px rgba(0,0,0,.07);font-size:.84rem;line-height:1.75;color:var(--text);white-space:pre-line}
+
+/* ── IMPACT PAGE ── */
+.impact-hero{background:linear-gradient(160deg,var(--forest) 0%,#0a3018 100%);padding:52px 22px 64px;text-align:center;position:relative;overflow:hidden}
+.impact-hero::before{content:'';position:absolute;top:-80px;right:-80px;width:300px;height:300px;border-radius:50%;background:radial-gradient(circle,rgba(232,150,12,.12) 0%,transparent 65%)}
+.ih-h{font-family:'Baloo Chettan 2',cursive;font-size:clamp(1.55rem,6vw,2.5rem);font-weight:800;color:#fff;line-height:1.15;margin-bottom:8px;position:relative;z-index:1}
+.ih-h em{color:var(--mango);font-style:normal}
+.ih-ml{font-family:'Noto Sans Malayalam',sans-serif;font-size:.9rem;color:rgba(255,255,255,.72);font-weight:600;margin-bottom:30px;position:relative;z-index:1}
+.stat-row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;position:relative;z-index:1}
+.sp{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);border-radius:var(--rm);padding:12px 14px;text-align:center;min-width:85px}
+.sp-n{font-family:'Baloo Chettan 2',cursive;font-size:1.4rem;font-weight:800;color:var(--mango);line-height:1}
+.sp-l{font-size:.62rem;color:rgba(255,255,255,.65);font-weight:600;margin-top:3px}
+.kermap{padding:44px 22px;background:var(--cream);text-align:center}
+.kmc{max-width:220px;margin:0 auto 28px;position:relative}
+.kmap{width:100%;filter:drop-shadow(0 12px 30px rgba(15,61,31,.3))}
+.kd{position:absolute;width:12px;height:12px;background:var(--papaya);border-radius:50%;border:2.5px solid #fff;box-shadow:0 3px 10px rgba(255,107,53,.5)}
+.kd::after{content:'';position:absolute;inset:-5px;border-radius:50%;background:rgba(255,107,53,.2);animation:kp 2s ease-in-out infinite}
+@keyframes kp{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.5);opacity:0}}
+.biz-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;max-width:540px;margin:0 auto;padding:0 22px 44px}
+@media(min-width:420px){.biz-grid{grid-template-columns:repeat(4,1fr)}}
+.biz-card{background:#fff;border-radius:var(--rg);padding:20px 10px;text-align:center;box-shadow:var(--sh-sm);transition:transform .3s}
+.biz-card:hover{transform:translateY(-4px)}
+.bi-ico{font-size:2.2rem;margin-bottom:7px}.bi-n{font-weight:800;color:var(--forest);font-size:.82rem}.bi-ml{font-family:'Noto Sans Malayalam',sans-serif;font-size:.68rem;color:var(--turmeric)}
+.stories{background:#fff;padding:44px 22px}
+.story-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;max-width:720px;margin:28px auto 0}
+.sc{background:var(--cream);border-radius:var(--rg);padding:20px;border-left:4px solid var(--fern);transition:transform .3s}
+.sc:hover{transform:translateY(-4px)}.sc:nth-child(2){border-left-color:var(--papaya)}.sc:nth-child(3){border-left-color:var(--turmeric)}
+.sc-q{font-size:3rem;color:var(--mint);line-height:.5;margin-bottom:10px;font-family:Georgia,serif}
+.sc-p{font-size:.84rem;line-height:1.75;color:var(--mid);font-style:italic;margin-bottom:12px}
+.sc-n{font-weight:800;color:var(--forest);font-size:.82rem}.sc-l{font-size:.7rem;color:var(--turmeric)}
+.footer{background:var(--forest);color:rgba(255,255,255,.6);text-align:center;padding:26px 20px;font-size:.76rem}
+.footer strong{color:#fff;font-family:'Baloo Chettan 2',cursive;font-size:.92rem}
+
+/* ── SECTION TITLES ── */
+.sec-h{text-align:center;margin-bottom:30px}
+.sec-h .sht{font-family:'Baloo Chettan 2',cursive;font-size:1.6rem;font-weight:800;color:var(--forest);margin-bottom:3px}
+.sec-h .shm{font-family:'Noto Sans Malayalam',sans-serif;font-size:.82rem;color:var(--turmeric);font-weight:600}
+.sec-h .shs{font-size:.84rem;color:var(--soft);margin-top:5px}
+
+/* ── WELCOME STRIP ── */
+.welcome{background:var(--pale);border-bottom:1.5px solid var(--mint);padding:10px 18px;display:flex;align-items:center;gap:10px}
+.w-av{width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,var(--fern),var(--turmeric));display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0}
+.w-text{flex:1}.w-name{font-weight:800;color:var(--forest);font-size:.9rem}.w-role{font-size:.72rem;color:var(--soft)}
+.w-vbtn{background:var(--forest);border:none;border-radius:var(--rf);padding:7px 12px;color:#fff;font-size:.72rem;font-weight:700;cursor:pointer;display:flex;align-items:center;gap:5px;transition:all .2s}
+.w-vbtn:hover{background:var(--fern)}
+
+/* utils */
+.divider{height:1px;background:var(--sand);margin:14px 0}
+.toast-success{background:linear-gradient(135deg,var(--pale),#fff);border:1.5px solid var(--leaf);
+  border-radius:var(--rm);padding:10px 13px;display:flex;align-items:center;gap:9px;
+  margin-bottom:10px;font-size:.84rem;font-weight:700;color:var(--forest)}
+.bal-card{background:linear-gradient(135deg,var(--pale),#fff);border:1.5px solid var(--mint);border-radius:var(--rg);padding:16px;margin-bottom:14px;display:flex;align-items:center;justify-content:space-between}
+.bal-label{font-size:.7rem;font-weight:700;color:var(--soft);text-transform:uppercase;letter-spacing:.6px;margin-bottom:4px}
+.bal-val{font-family:'Baloo Chettan 2',cursive;font-size:1.9rem;font-weight:800;color:var(--forest)}
+.bal-ml{font-family:'Noto Sans Malayalam',sans-serif;font-size:.7rem;color:var(--turmeric)}
+
+@media(max-width:360px){.form-row{grid-template-columns:1fr}.res-row{grid-template-columns:1fr}.prod-grid{grid-template-columns:1fr}.upi-apps{grid-template-columns:repeat(2,1fr)}}
+</style>
+</head>
+<body>
+
+<!-- VOICE TOAST -->
+<div id="vt"><div class="vw"><span></span><span></span><span></span></div><span id="vtxt">Speaking…</span></div>
+
+<!-- ── UPI SUCCESS MODAL ── -->
+<div class="overlay" id="upiModal">
+  <div class="mbox">
+    <div class="pay-mh"><div class="pay-ico">✅</div><h3>Payment Successful!</h3><p>പണം അയച്ചു · Transaction complete</p></div>
+    <div class="pay-mb">
+      <div class="pdr"><span class="pdk">Amount</span><span class="pdv" id="pm-amt">₹0</span></div>
+      <div class="pdr"><span class="pdk">To</span><span class="pdv" id="pm-to">—</span></div>
+      <div class="pdr"><span class="pdk">App</span><span class="pdv" id="pm-app">—</span></div>
+      <div class="pdr"><span class="pdk">Ref ID</span><span class="pdv" id="pm-ref">—</span></div>
+      <div class="pdr"><span class="pdk">Status</span><span class="pdv" style="color:var(--fern)">✅ Success</span></div>
+      <button class="modal-close" onclick="closeOverlay('upiModal')">Done · ശരി</button>
+    </div>
+  </div>
+</div>
+
+<!-- ── ADD PRODUCT MODAL ── -->
+<div class="overlay" id="addProdModal">
+  <div class="mbox">
+    <div class="modal-header"><h3>➕ Add New Product</h3><p>Add a product to your store · ഉൽ‌പ്പന്നം ചേർക്കൂ</p></div>
+    <div class="modal-body">
+      <div class="fg"><label>Product Name <span class="ml">· ഉൽ‌പ്പന്നം</span></label><input type="text" id="ap-name" placeholder="e.g. Organic Rice"></div>
+      <div class="form-row">
+        <div class="inp"><label>Price ₹ <span class="ml">/ കിലോ</span></label><input type="number" id="ap-price" placeholder="40" min="0"></div>
+        <div class="inp"><label>Stock (kg/units)</label><input type="number" id="ap-stock" placeholder="50" min="0"></div>
+      </div>
+      <div class="fg"><label>Category</label>
+        <select id="ap-cat">
+          <option>🌾 Farming</option><option>🍚 Food Products</option><option>🥥 Coconut</option>
+          <option>🧵 Tailoring</option><option>🎨 Handicrafts</option><option>🐠 Fish & Seafood</option>
+          <option>🫙 Pickles & Preserves</option>
+        </select>
+      </div>
+      <div style="font-size:.72rem;font-weight:700;color:var(--mid);text-transform:uppercase;letter-spacing:.6px;margin-bottom:8px;">Choose Product Image</div>
+      <div class="img-picker" id="imgPicker"></div>
+      <button class="btn-main orange" onclick="saveProduct()" style="margin-bottom:10px">✅ Add to My Store · ചേർക്കൂ</button>
+      <button class="modal-close cancel" onclick="closeOverlay('addProdModal')">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<!-- ── CART MODAL ── -->
+<div class="overlay" id="cartModal">
+  <div class="mbox">
+    <div class="modal-header" style="background:linear-gradient(135deg,var(--buyer),var(--buyer-mid))">
+      <h3>🛒 Your Cart</h3><p>നിങ്ങളുടെ കാർട്ട് · Review before paying</p>
+    </div>
+    <div class="modal-body">
+      <div id="cartItems"></div>
+      <div style="margin-top:14px;padding-top:12px;border-top:2px dashed var(--sand);display:flex;justify-content:space-between;align-items:center">
+        <span style="font-weight:700;color:var(--mid)">Total · ആകെ</span>
+        <span style="font-family:'Baloo Chettan 2',cursive;font-size:1.5rem;font-weight:800;color:var(--forest)" id="cartTotal">₹0</span>
+      </div>
+      <div style="margin-top:14px;display:flex;flex-direction:column;gap:9px">
+        <button class="btn-main purple" onclick="checkoutCart()">💳 Pay via UPI · ഇപ്പോൾ ഓർഡർ</button>
+        <button class="modal-close cancel" onclick="closeOverlay('cartModal')">Continue Shopping</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ TOP NAV ══ -->
+<nav class="nav" id="mainNav">
+  <div class="nav-brand" onclick="go('home')">
+    <div class="nav-gem">🎵</div>
+    <div class="nav-text"><div class="t1">Swaram</div><div class="t2">Kudumbashree</div></div>
+  </div>
+  <div class="nav-right">
+    <span class="role-badge" id="roleBadge">—</span>
+    <button class="nav-pill on" id="np-home"   onclick="go('home')">Home</button>
+    <button class="nav-pill"    id="np-main"   onclick="go('main')">Dashboard</button>
+    <button class="nav-pill"    id="np-upi"    onclick="go('upi')">Pay</button>
+    <div class="nav-user" onclick="logout()">
+      <div class="nav-av" id="navAv">👩</div>
+      <span class="nav-un" id="navUn">User</span>
+    </div>
+  </div>
+</nav>
+
+<!-- ══ BOTTOM NAV ══ -->
+<div class="bnav" id="mainBnav">
+  <button class="bnb on" id="bn-home"   onclick="go('home')"><span class="bi">🏠</span><span class="bl">HOME</span></button>
+  <button class="bnb"    id="bn-main"   onclick="go('main')"><span class="bi" id="bn-main-ico">🎙️</span><span class="bl" id="bn-main-lbl">SELL</span></button>
+  <button class="bnb"    id="bn-upi"    onclick="go('upi')"><span class="bi">💳</span><span class="bl">PAY</span></button>
+  <button class="bnb"    id="bn-share"  onclick="go('share')"><span class="bi">📱</span><span class="bl">SHARE</span></button>
+  <button class="bnb"    id="bn-impact" onclick="go('impact')"><span class="bi">🌿</span><span class="bl">IMPACT</span></button>
+</div>
+
+<!-- Cart bar (buyer) -->
+<div class="cart-bar" id="cartBar" onclick="openOverlay('cartModal')">
+  <span class="cart-count" id="cartCount">0</span>
+  <span class="cart-lbl">View Cart</span>
+  <span class="cart-total" id="cartBarTotal">₹0</span>
+</div>
+
+<!-- ══════════════════════════════
+     LOGIN PAGE
+══════════════════════════════ -->
+<div class="page login-page on" id="pg-login">
+  <div class="login-logo">
+    <div class="login-gem">🎵</div>
+    <h1>Swaram</h1>
+    <p class="sub">കുടുംബശ്രീ ഡിജിറ്റൽ ബ്രിഡ്ജ്</p>
+  </div>
+  <div class="login-card">
+    <div style="font-family:'Baloo Chettan 2',cursive;font-size:1.3rem;font-weight:800;color:var(--forest);margin-bottom:4px">Welcome 🌿</div>
+    <div style="font-size:.8rem;color:var(--soft);margin-bottom:22px">Choose your role to continue · നിങ്ങളുടെ റോൾ തിരഞ്ഞെടുക്കൂ</div>
+
+    <div class="role-picker">
+      <div class="role-card seller-card" id="rc-seller" onclick="pickRole('seller')">
+        <div class="sel-check">✓</div>
+        <div class="rc-ico">👩‍🌾</div>
+        <div class="rc-title">Seller</div>
+        <div class="rc-ml">വിൽക്കുന്നവർ</div>
+        <div class="rc-desc">Manage sales, products & earnings</div>
+      </div>
+      <div class="role-card buyer-card" id="rc-buyer" onclick="pickRole('buyer')">
+        <div class="sel-check">✓</div>
+        <div class="rc-ico">🛒</div>
+        <div class="rc-title">Buyer</div>
+        <div class="rc-ml">വാങ്ങുന്നവർ</div>
+        <div class="rc-desc">Browse & buy from local sellers</div>
+      </div>
+    </div>
+
+    <div class="tabs">
+      <button class="tab on" id="lt-in"  onclick="switchTab('in')">Sign In</button>
+      <button class="tab"    id="lt-reg" onclick="switchTab('reg')">Register</button>
+    </div>
+
+    <div id="lf-in">
+      <div class="voice-hint">
+        <div class="vh-txt">🎙️ Speak your name to sign in!<br><span style="font-family:'Noto Sans Malayalam',sans-serif;font-size:.73rem;color:var(--turmeric);">പേര് പറഞ്ഞ് ലോഗിൻ ചെയ്യൂ</span></div>
+        <button class="vlr-mic" id="loginMic" onclick="toggleLoginMic()">🎙️</button>
+      </div>
+      <div class="fg"><label>Name / Phone <span class="ml">· പേര്</span></label><input type="text" id="l-name" placeholder="Your name or phone"></div>
+      <div class="fg"><label>PIN <span class="ml">· പിൻ</span></label><input type="password" id="l-pin" placeholder="••••" maxlength="4"></div>
+      <button class="btn-main" onclick="doLogin()">🔓 Sign In · ലോഗിൻ</button>
+      <div class="divider-or"><span></span><em>demo accounts</em><span></span></div>
+      <div id="demoList"></div>
+    </div>
+
+    <div id="lf-reg" style="display:none">
+      <div class="fg"><label>Full Name <span class="ml">· പൂർണ്ണ നാമം</span></label><input type="text" id="r-name" placeholder="Your full name"></div>
+      <div class="fg"><label>Phone <span class="ml">· ഫോൺ</span></label><input type="tel" id="r-phone" placeholder="10-digit mobile"></div>
+      <div class="fg"><label>Business / Interest</label><input type="text" id="r-biz" placeholder="e.g. Rice selling, Handicrafts…"></div>
+      <div class="fg"><label>Create PIN</label><input type="password" id="r-pin" placeholder="••••" maxlength="4"></div>
+      <button class="btn-main orange" onclick="doRegister()">✅ Register · രജിസ്റ്റർ</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════
+     HOME PAGE
+══════════════════════════════ -->
+<div class="page" id="pg-home">
+  <div class="welcome" id="welcomeStrip">
+    <div class="w-av" id="wAv">👩</div>
+    <div class="w-text"><div class="w-name" id="wName">Hello!</div><div class="w-role" id="wRole">Kudumbashree Member</div></div>
+    <button class="w-vbtn" onclick="speakWelcome()">🔊 Greet</button>
+  </div>
+  <div style="background:linear-gradient(160deg,var(--forest) 0%,var(--jungle) 45%,var(--fern) 100%);padding:50px 22px 64px;position:relative;overflow:hidden">
+    <div style="position:absolute;top:-80px;right:-80px;width:280px;height:280px;border-radius:50%;background:radial-gradient(circle,rgba(232,150,12,.18) 0%,transparent 70%)"></div>
+    <div style="position:absolute;bottom:-50px;left:-50px;width:240px;height:240px;border-radius:50%;background:radial-gradient(circle,rgba(74,158,98,.22) 0%,transparent 70%)"></div>
+    <div style="display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);border-radius:var(--rf);padding:5px 13px;margin-bottom:18px;position:relative;z-index:1"><span style="font-size:.66rem;font-weight:700;color:var(--mango);letter-spacing:1.5px;text-transform:uppercase">🌿 Kerala's Voice-First Business App</span></div>
+    <h1 style="font-family:'Baloo Chettan 2',cursive;font-size:clamp(2rem,8vw,3.4rem);font-weight:800;line-height:1.05;color:#fff;margin-bottom:5px;position:relative;z-index:1">Speak. Sell.<br><span style="color:var(--mango)">Succeed.</span></h1>
+    <p style="font-family:'Noto Sans Malayalam',sans-serif;font-size:1rem;font-weight:600;color:rgba(255,255,255,.75);margin-bottom:15px;position:relative;z-index:1">സംസാരിക്കൂ. വിൽക്കൂ. വിജയിക്കൂ.</p>
+    <p style="font-size:.92rem;line-height:1.75;color:rgba(255,255,255,.82);max-width:420px;margin-bottom:32px;position:relative;z-index:1">Voice-first platform for Kudumbashree women. Manage sales, browse products, pay via UPI.</p>
+    <div style="display:flex;gap:11px;flex-wrap:wrap;position:relative;z-index:1">
+      <button onclick="go('main')" style="display:inline-flex;align-items:center;gap:8px;padding:14px 26px;border-radius:var(--rf);border:none;font-family:'DM Sans',sans-serif;font-size:.92rem;font-weight:700;cursor:pointer;transition:all .3s;background:linear-gradient(135deg,var(--turmeric),var(--papaya));color:#fff;box-shadow:0 8px 28px rgba(255,107,53,.4)">🎙️ Start Now</button>
+      <button onclick="go('upi')" style="display:inline-flex;align-items:center;gap:8px;padding:14px 22px;border-radius:var(--rf);border:1.5px solid rgba(255,255,255,.3);font-family:'DM Sans',sans-serif;font-size:.92rem;font-weight:700;cursor:pointer;transition:all .3s;background:rgba(255,255,255,.12);color:#fff">💳 UPI Pay</button>
+    </div>
+  </div>
+  <div style="padding:44px 20px;background:var(--cream)">
+    <div class="sec-h"><div class="sht">Everything You Need</div><div class="shm">നിങ്ങൾക്ക് ആവശ്യമായതെല്ലാം</div></div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;max-width:860px;margin:0 auto">
+      <div onclick="go('main')" style="background:#fff;border-radius:var(--rg);padding:24px 18px;box-shadow:var(--sh-sm);cursor:pointer;transition:all .35s;border:1.5px solid transparent" onmouseover="this.style.transform='translateY(-6px)';this.style.boxShadow='var(--sh-lg)';this.style.borderColor='var(--leaf)'" onmouseout="this.style.transform='';this.style.boxShadow='var(--sh-sm)';this.style.borderColor='transparent'">
+        <div style="width:52px;height:52px;border-radius:14px;background:var(--pale);display:flex;align-items:center;justify-content:center;font-size:24px;margin-bottom:14px">🎙️</div>
+        <div style="font-family:'Baloo Chettan 2',cursive;font-size:1rem;font-weight:800;color:var(--forest);margin-bottom:2px">Voice Dashboard</div>
+        <div style="font-family:'Noto Sans Malayalam',sans-serif;font-size:.72rem;color:var(--turmeric);margin-bottom:8px">വോയ്‌സ് ഡാഷ്‌ബോർഡ്</div>
+        <p style="font-size:.8rem;color:var(--soft);line-height:1.65">Speak your sales. Auto-calculate revenue & profit.</p>
+      </div>
+      <div onclick="go('main')" style="background:#fff;border-radius:var(--rg);padding:24px 18px;box-shadow:var(--sh-sm);cursor:pointer;transition:all .35s;border:1.5px solid transparent" onmouseover="this.style.transform='translateY(-6px)'" onmouseout="this.style.transform=''">
+        <div style="width:52px;height:52px;border-radius:14px;background:rgba(245,166,35,.12);display:flex;align-items:center;justify-content:center;font-size:24px;margin-bottom:14px">🏪</div>
+        <div style="font-family:'Baloo Chettan 2',cursive;font-size:1rem;font-weight:800;color:var(--forest);margin-bottom:2px" id="fc-store-title">My Store</div>
+        <div style="font-family:'Noto Sans Malayalam',sans-serif;font-size:.72rem;color:var(--turmeric);margin-bottom:8px" id="fc-store-ml">ഉൽ‌പ്പന്നങ്ങൾ</div>
+        <p style="font-size:.8rem;color:var(--soft);line-height:1.65" id="fc-store-desc">Add products with photos. Buyers find you.</p>
+      </div>
+      <div onclick="go('upi')" style="background:#fff;border-radius:var(--rg);padding:24px 18px;box-shadow:var(--sh-sm);cursor:pointer;transition:all .35s;border:1.5px solid transparent" onmouseover="this.style.transform='translateY(-6px)'" onmouseout="this.style.transform=''">
+        <div style="width:52px;height:52px;border-radius:14px;background:var(--upi-lt);display:flex;align-items:center;justify-content:center;font-size:24px;margin-bottom:14px">💳</div>
+        <div style="font-family:'Baloo Chettan 2',cursive;font-size:1rem;font-weight:800;color:var(--forest);margin-bottom:2px">UPI Payments</div>
+        <div style="font-family:'Noto Sans Malayalam',sans-serif;font-size:.72rem;color:var(--turmeric);margin-bottom:8px">UPI പേയ്‌മെന്റ്</div>
+        <p style="font-size:.8rem;color:var(--soft);line-height:1.65">Send & receive money via GPay, PhonePe, BHIM.</p>
+      </div>
+      <div onclick="go('share')" style="background:#fff;border-radius:var(--rg);padding:24px 18px;box-shadow:var(--sh-sm);cursor:pointer;transition:all .35s;border:1.5px solid transparent" onmouseover="this.style.transform='translateY(-6px)'" onmouseout="this.style.transform=''">
+        <div style="width:52px;height:52px;border-radius:14px;background:rgba(255,107,53,.1);display:flex;align-items:center;justify-content:center;font-size:24px;margin-bottom:14px">📱</div>
+        <div style="font-family:'Baloo Chettan 2',cursive;font-size:1rem;font-weight:800;color:var(--forest);margin-bottom:2px">WhatsApp Share</div>
+        <div style="font-family:'Noto Sans Malayalam',sans-serif;font-size:.72rem;color:var(--turmeric);margin-bottom:8px">ഷെയർ ചെയ്യൂ</div>
+        <p style="font-size:.8rem;color:var(--soft);line-height:1.65">One tap to share listings with buyers on WhatsApp.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════
+     MAIN PAGE
+══════════════════════════════ -->
+<div class="page" id="pg-main">
+
+  <!-- SELLER VIEW -->
+  <div id="seller-view" style="display:none">
+    <div class="s-wrap">
+      <div class="s-banner">
+        <h2>🎙️ Seller Dashboard</h2>
+        <div class="sml">വിൽക്കുന്നവരുടെ ഡാഷ്‌ബോർഡ്</div>
+        <div class="sdate" id="sdDate">📅 —</div>
+      </div>
+
+      <div class="stats-row">
+        <div class="stat-card"><div class="sv" id="st-rev">₹0</div><div class="sl">Today Revenue</div></div>
+        <div class="stat-card"><div class="sv" id="st-pro">₹0</div><div class="sl">Profit Est.</div></div>
+        <div class="stat-card"><div class="sv" id="st-prod">0</div><div class="sl">Products</div></div>
+      </div>
+
+      <div class="voice-card">
+        <div class="vc-h">🗣️ Speak your sale</div>
+        <div class="vc-ml">ഇന്നത്തെ വിൽപ്പന പറയൂ</div>
+        <div class="vc-hint">Try: <strong>"Today sold 10 kg rice at 40 rupees"</strong><br><span style="font-family:'Noto Sans Malayalam',sans-serif;font-size:.8rem">"ഇന്ന് 10 കിലോ അരി 40 രൂപക്ക് വിറ്റു"</span></div>
+        <div class="mic-ring" id="micRing">
+          <div class="mic-outer" id="micOuter"></div>
+          <button class="mic-btn" id="micBtn" onclick="toggleMic()">🎙️</button>
+        </div>
+        <div class="waves" id="waves"><div class="wb"></div><div class="wb"></div><div class="wb"></div><div class="wb"></div><div class="wb"></div><div class="wb"></div><div class="wb"></div></div>
+        <div class="mic-st" id="micSt">Tap mic · ടാപ്പ് ചെയ്ത് സംസാരിക്കൂ</div>
+        <div class="transcript" id="transcript">Your speech will appear here…<br><span style="font-family:'Noto Sans Malayalam',sans-serif;font-size:.78rem;color:var(--turmeric)">നിങ്ങളുടെ ശബ്ദം ഇവിടെ</span></div>
+      </div>
+
+      <div class="manual-card">
+        <div class="mc-lbl">✏️ Or enter manually <span></span></div>
+        <div class="form-row one"><div class="inp"><label>Product <span class="ml">/ ഉൽ‌പ്പന്നം</span></label><input type="text" id="iProduct" placeholder="Rice / Coconut Oil…"></div></div>
+        <div class="form-row">
+          <div class="inp"><label>Qty <span class="ml">/ അളവ്</span></label><input type="number" id="iQty" placeholder="10" min="0" step=".5"></div>
+          <div class="inp"><label>Price ₹ <span class="ml">/ വില</span></label><input type="number" id="iPrice" placeholder="40" min="0"></div>
+        </div>
+        <button class="btn-main" onclick="doCalc()">🧮 Calculate Profit · ലാഭം</button>
+      </div>
+
+      <div class="results" id="results">
+        <div class="toast-success">✅ Done! · <span style="font-family:'Noto Sans Malayalam',sans-serif;font-size:.78rem">കണക്ക് തയ്യാർ!</span></div>
+        <div class="res-row">
+          <div class="res-card rev"><div class="rc-l">Revenue · വരുമാനം</div><div class="rc-v" id="rRev">₹0</div><div class="rc-ml">മൊത്തം</div></div>
+          <div class="res-card pro"><div class="rc-l">Profit · ലാഭം</div><div class="rc-v" id="rPro">₹0</div><div class="rc-ml">30% est.</div></div>
+        </div>
+        <div class="sum-card">
+          <div class="sum-head">📋 Summary <button class="spk-btn" id="spkBtn" onclick="speakResults()">🔊 Read aloud</button></div>
+          <div class="sum-row"><span class="sk">Product</span><span class="sv2" id="sProduct">–</span></div>
+          <div class="sum-row"><span class="sk">Qty</span><span class="sv2" id="sQty">–</span></div>
+          <div class="sum-row"><span class="sk">Price</span><span class="sv2" id="sPrice">–</span></div>
+          <div class="sum-row"><span class="sk">Revenue</span><span class="sv2" id="sRevenue">–</span></div>
+          <div class="sum-row" style="border:none"><span class="sk">Profit 30%</span><span class="sv2" id="sProfit" style="color:var(--turmeric)">–</span></div>
+        </div>
+        <a class="wa-btn" id="waBtn" href="#" onclick="handleWA(event)"><svg width="19" height="19" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg> WhatsApp Share</a>
+      </div>
+
+      <div class="divider"></div>
+
+      <div class="my-products-section">
+        <div class="sec-title">🏪 My Products <button class="add-product-btn" onclick="openAddProduct()">➕ Add Product</button></div>
+        <div class="my-products-grid" id="myProductsGrid"></div>
+      </div>
+
+      <div class="divider"></div>
+
+      <button class="earn-btn" id="earnBtn" onclick="toggleEarnings()">📅 Last Week · <span style="font-family:'Noto Sans Malayalam',sans-serif;font-size:.88rem">കഴിഞ്ഞ ആഴ്ച</span></button>
+      <div class="earn-card" id="earnCard">
+        <div class="et">📅 Last Week <button class="spk-btn" onclick="speakEarnings()">🔊 Read</button></div>
+        <div class="eml">കഴിഞ്ഞ ആഴ്ചത്തെ വരുമാനം</div>
+        <div id="earnBars"></div>
+        <div class="ef"><span class="efl">Week Total</span><span class="efv" id="earnTotal">₹0</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- BUYER VIEW -->
+  <div id="buyer-view" style="display:none">
+    <div style="padding:18px 18px 0">
+      <div class="b-banner">
+        <h2>🛒 Kudumbashree Market</h2>
+        <div class="bml">കുടുംബശ്രീ ഉൽ‌പ്പന്ന ചന്ത</div>
+        <div class="bsearch">
+          <input type="text" id="searchInput" placeholder="Search products… / ഉൽ‌പ്പന്നം തിരയൂ" oninput="filterProducts()">
+          <button class="bs-mic" id="searchMic" onclick="toggleSearchMic()">🎙️</button>
+        </div>
+      </div>
+    </div>
+
+    <div style="padding:0 18px">
+      <div class="cat-scroll" id="catScroll"></div>
+      <div class="prod-grid" id="prodGrid"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════
+     UPI PAGE
+══════════════════════════════ -->
+<div class="page" id="pg-upi">
+  <div class="upi-wrap">
+    <div class="upi-banner">
+      <div class="ub-h">💳 UPI Payments</div>
+      <div class="ub-ml">ഓൺലൈൻ പേയ്‌മെന്റ്</div>
+      <div class="ub-id"><span>UPI ID:</span><strong id="upiIdDisplay">kudumbashree@upi</strong></div>
+    </div>
+
+    <div class="uvr">
+      <div class="uvr-t">🎙️ Say: <strong>"Pay 200 to Meera"</strong> or <strong>"Receive 500"</strong><br><span style="font-family:'Noto Sans Malayalam',sans-serif;font-size:.72rem;color:var(--upi)">"200 രൂപ മീരക്ക് അയക്കൂ"</span></div>
+      <button class="uvr-mic vlr-mic" id="upiMic" onclick="toggleUpiMic()">🎙️</button>
+    </div>
+
+    <div class="bal-card">
+      <div><div class="bal-label">Wallet Balance</div><div class="bal-val" id="walBal">₹4,250</div><div class="bal-ml">ബാലൻസ്</div></div>
+      <button class="spk-btn" onclick="speakBalance()">🔊 Read</button>
+    </div>
+
+    <div class="upi-sec-h">💸 Send Money <span class="ml">/ പണം അയക്കൂ</span></div>
+    <div class="upi-card">
+      <div class="ufg"><label>To (UPI / Phone)</label><input type="text" id="uTo" placeholder="9876543210 or name@upi"></div>
+      <div class="ufg"><label>Note</label><input type="text" id="uNote" placeholder="Rice payment…"></div>
+      <div style="font-size:.7rem;font-weight:700;color:var(--mid);text-transform:uppercase;letter-spacing:.7px;margin-bottom:8px">Quick Amount</div>
+      <div class="qa-grid">
+        <div class="qa" onclick="selAmt(this,100)">₹100</div><div class="qa" onclick="selAmt(this,200)">₹200</div>
+        <div class="qa" onclick="selAmt(this,500)">₹500</div><div class="qa" onclick="selAmt(this,1000)">₹1000</div>
+        <div class="qa" onclick="selAmt(this,2000)">₹2000</div><div class="qa" onclick="selAmt(this,0)">Custom</div>
+      </div>
+      <div class="ufg"><label>Amount ₹</label><input type="number" id="uAmt" placeholder="Enter amount" min="1" oninput="clearQA()"></div>
+      <div style="font-size:.7rem;font-weight:700;color:var(--mid);text-transform:uppercase;letter-spacing:.7px;margin-bottom:8px">Pay via</div>
+      <div class="upi-apps">
+        <div class="upi-app sel" id="ua-gpay"   onclick="selApp(this,'GPay')"><span class="ui">🟢</span><span class="un">Google Pay</span></div>
+        <div class="upi-app"    id="ua-phonepe" onclick="selApp(this,'PhonePe')"><span class="ui">🟣</span><span class="un">PhonePe</span></div>
+        <div class="upi-app"    id="ua-paytm"   onclick="selApp(this,'Paytm')"><span class="ui">🔵</span><span class="un">Paytm</span></div>
+        <div class="upi-app"    id="ua-bhim"    onclick="selApp(this,'BHIM')"><span class="ui">🇮🇳</span><span class="un">BHIM</span></div>
+      </div>
+      <button class="btn-pay" onclick="doUpiPay()">💸 Send Money · <span style="font-family:'Noto Sans Malayalam',sans-serif;font-size:.9rem">അയക്കൂ</span></button>
+    </div>
+
+    <div class="upi-sec-h">📥 Receive <span class="ml">/ സ്വീകരിക്കൂ</span></div>
+    <div class="qr-card">
+      <div style="font-size:.8rem;color:var(--soft)">Show this QR to receive payment</div>
+      <div class="qr-box"><div class="qr-grid" id="qrGrid"></div></div>
+      <div style="font-weight:800;color:var(--forest);font-size:.88rem" id="qrLabel">kudumbashree@upi</div>
+      <button class="spk-btn" style="margin:10px auto;display:inline-flex" onclick="speakReceive()">🔊 How to receive</button>
+    </div>
+
+    <div class="upi-sec-h">🧾 Recent Transactions <span class="ml">/ ഇടപാടുകൾ</span></div>
+    <div class="upi-card" style="padding:14px"><div class="txn-list" id="txnList"></div></div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════
+     SHARE PAGE
+══════════════════════════════ -->
+<div class="page" id="pg-share">
+  <div class="share-wrap">
+    <div class="share-banner"><div style="font-family:'Baloo Chettan 2',cursive;font-size:1.35rem;font-weight:800;margin-bottom:2px">📱 Share Product</div><div style="font-family:'Noto Sans Malayalam',sans-serif;font-size:.8rem;opacity:.88">നിങ്ങളുടെ ഉൽ‌പ്പന്നം ഷെയർ ചെയ്യൂ</div></div>
+    <div style="background:rgba(255,107,53,.08);border-radius:var(--rm);padding:12px 14px;display:flex;align-items:center;gap:10px;border-left:3px solid var(--papaya);margin-bottom:14px">
+      <div style="flex:1;font-size:.76rem;color:var(--mid);line-height:1.5">🎙️ Say product details to auto-fill!<br><span style="font-family:'Noto Sans Malayalam',sans-serif;font-size:.72rem;color:var(--papaya)">"Rice at 40 rupees per kilo"</span></div>
+      <button class="svr-mic vlr-mic" id="shareMic" onclick="toggleShareMic()">🎙️</button>
+    </div>
+    <div class="share-form">
+      <div class="sf-l">Category</div>
+      <div class="chips" id="shareChips">
+        <span class="chip on" onclick="selChip(this,'🌾 Farming')">🌾 Farming</span>
+        <span class="chip" onclick="selChip(this,'🍚 Food')">🍚 Food</span>
+        <span class="chip" onclick="selChip(this,'🧵 Tailoring')">🧵 Tailoring</span>
+        <span class="chip" onclick="selChip(this,'🎨 Handicraft')">🎨 Handicraft</span>
+        <span class="chip" onclick="selChip(this,'🥥 Coconut')">🥥 Coconut</span>
+        <span class="chip" onclick="selChip(this,'🫙 Pickles')">🫙 Pickles</span>
+      </div>
+      <div class="sf-l">Product Name</div>
+      <input type="text" id="sp-product" placeholder="Organic Rice / ജൈവ അരി" oninput="refreshPreview()">
+      <div class="sf-l">Price</div>
+      <input type="text" id="sp-price" placeholder="₹40/kg" oninput="refreshPreview()">
+      <div class="sf-l">Stock</div>
+      <input type="text" id="sp-stock" placeholder="50 kg available today" oninput="refreshPreview()">
+      <div class="sf-l">Contact</div>
+      <input type="tel" id="sp-contact" placeholder="Phone number" oninput="refreshPreview()">
+      <div class="sf-l">Note (optional)</div>
+      <textarea id="sp-note" placeholder="Home delivery available…" oninput="refreshPreview()"></textarea>
+    </div>
+    <div class="wa-prev">
+      <div class="wap-h"><svg width="12" height="12" viewBox="0 0 24 24" fill="#128C7E"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg> Preview</div>
+      <div class="wap-bubble" id="waPreview">Fill product to see preview…</div>
+    </div>
+    <a class="wa-btn" id="shareWaBtn" href="#" onclick="sendShare(event)"><svg width="19" height="19" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg> Send on WhatsApp</a>
+  </div>
+</div>
+
+<!-- ══════════════════════════════
+     IMPACT PAGE
+══════════════════════════════ -->
+<div class="page" id="pg-impact">
+  <div class="impact-hero">
+    <h2 class="ih-h">Empowering <em>4.5+ Million</em><br>Kudumbashree Women</h2>
+    <p class="ih-ml">കേരളത്തിലുടനീളം ശക്തിപ്പെടുത്തുന്നു</p>
+    <div class="stat-row">
+      <div class="sp"><div class="sp-n">4.5M+</div><div class="sp-l">Women</div></div>
+      <div class="sp"><div class="sp-n">14</div><div class="sp-l">Districts</div></div>
+      <div class="sp"><div class="sp-n">278K+</div><div class="sp-l">NHGs</div></div>
+      <div class="sp"><div class="sp-n">₹6000Cr</div><div class="sp-l">Turnover</div></div>
+    </div>
+  </div>
+  <div class="kermap">
+    <div class="sec-h"><div class="sht">God's Own Country</div><div class="shm">ദൈവത്തിന്റെ സ്വന്തം നാട്</div></div>
+    <div class="kmc">
+      <svg class="kmap" viewBox="0 0 200 350" xmlns="http://www.w3.org/2000/svg">
+        <defs><linearGradient id="kg" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#2d7d46"/><stop offset="100%" stop-color="#4a9e62"/></linearGradient><filter id="ks"><feDropShadow dx="0" dy="6" stdDeviation="10" flood-color="rgba(15,61,31,.35)"/></filter></defs>
+        <path d="M100 14C115 12 132 20 142 34C155 50 158 65 155 80C162 92 163 108 158 122C165 135 166 150 160 164C166 178 165 194 158 208C162 222 160 238 154 250C148 262 140 274 130 283C120 292 108 298 96 300C84 302 72 298 63 290C53 282 46 270 42 256C38 242 37 227 38 213C36 199 35 184 37 170C34 156 33 141 36 127C33 113 33 98 37 84C40 70 48 58 58 46C68 34 84 14 100 14Z" fill="url(#kg)" filter="url(#ks)"/>
+        <path d="M118 38C130 60 138 85 140 115C142 140 140 165 136 190" stroke="rgba(255,255,255,.18)" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-dasharray="4,3"/>
+        <circle cx="85" cy="64" r="5" fill="#f5a623"/><circle cx="98" cy="114" r="5" fill="#f5a623"/><circle cx="80" cy="180" r="5" fill="#f5a623"/><circle cx="88" cy="240" r="5" fill="#f5a623"/><circle cx="96" cy="284" r="4" fill="#ff6b35"/>
+        <text x="93" y="61" font-size="7" fill="white" font-weight="700" font-family="DM Sans">Kozhikode</text>
+        <text x="104" y="111" font-size="7" fill="white" font-weight="700" font-family="DM Sans">Thrissur</text>
+        <text x="84" y="177" font-size="7" fill="white" font-weight="700" font-family="DM Sans">Ernakulam</text>
+        <text x="83" y="237" font-size="7" fill="white" font-weight="700" font-family="DM Sans">Kollam</text>
+        <text x="86" y="282" font-size="6.5" fill="#fff3e0" font-weight="700" font-family="DM Sans">TVM</text>
+        <circle cx="100" cy="158" r="20" fill="rgba(255,255,255,.12)" stroke="rgba(255,255,255,.3)" stroke-width="1.5"/>
+        <text x="100" y="163" font-size="18" text-anchor="middle">🏠</text>
+      </svg>
+      <div class="kd" style="top:18%;left:42%"></div><div class="kd" style="top:32%;left:50%;animation-delay:.4s"></div>
+      <div class="kd" style="top:51%;left:40%;animation-delay:.9s"></div><div class="kd" style="top:68%;left:44%;animation-delay:.6s"></div>
+      <div class="kd" style="top:81%;left:48%;animation-delay:1.2s"></div>
+    </div>
+  </div>
+  <div class="biz-grid">
+    <div class="biz-card"><div class="bi-ico">🌾</div><div class="bi-n">Farming</div><div class="bi-ml">കൃഷി</div></div>
+    <div class="biz-card"><div class="bi-ico">🍚</div><div class="bi-n">Food Products</div><div class="bi-ml">ഭക്ഷ്യ ഉൽ‌പ്പന്നം</div></div>
+    <div class="biz-card"><div class="bi-ico">🧵</div><div class="bi-n">Tailoring</div><div class="bi-ml">തയ്യൽ</div></div>
+    <div class="biz-card"><div class="bi-ico">🎨</div><div class="bi-n">Handicrafts</div><div class="bi-ml">കൈത്തൊഴിൽ</div></div>
+  </div>
+  <div class="stories">
+    <div class="sec-h"><div class="sht">Real Stories</div><div class="shm">യഥാർത്ഥ കഥകൾ</div></div>
+    <div class="story-grid">
+      <div class="sc"><div class="sc-q">"</div><p class="sc-p">Swaram helped me track every sale with my voice. Now I know my profits every single day!</p><div class="sc-n">Radha Menon</div><div class="sc-l">🌾 Palakkad</div></div>
+      <div class="sc"><div class="sc-q">"</div><p class="sc-p">UPI payments are so easy now. I receive money from buyers without any confusion.</p><div class="sc-n">Latha Krishnan</div><div class="sc-l">🥥 Thrissur</div></div>
+      <div class="sc"><div class="sc-q">"</div><p class="sc-p">The Malayalam voice guide helped me use digital payments for the very first time!</p><div class="sc-n">Sunitha Pillai</div><div class="sc-l">🧵 Trivandrum</div></div>
+    </div>
+  </div>
+  <div class="footer"><strong>Swaram – Kudumbashree Digital Bridge</strong><p style="margin-top:5px">Built with ❤️ for Kerala's Women Entrepreneurs</p><p style="font-family:'Noto Sans Malayalam',sans-serif;font-size:.72rem;color:var(--mango);margin-top:3px">കേരളത്തിലെ സ്ത്രീ സംരംഭകർക്കായി</p></div>
+</div>
+
+<script>
+/* ═══════════════════════════════════
+   DATA
+═══════════════════════════════════ */
+const PRODUCT_IMAGES = {
+  // White rice grains
+  rice:      'https://images.unsplash.com/photo-1536304929831-ee1ca9d44906?w=400&h=300&fit=crop',
+  // Coconut — whole coconut
+  coconut:   'https://images.unsplash.com/photo-1621236378699-8597faf6a176?w=400&h=300&fit=crop',
+  // Banana bunch
+  banana:    'https://images.unsplash.com/photo-1481349518771-20055b2a7b24?w=400&h=300&fit=crop',
+  // Fresh fish
+  fish:      'https://images.unsplash.com/photo-1534482421-64566f976cfa?w=400&h=300&fit=crop',
+  // Fresh vegetables
+  vegetable: 'https://images.unsplash.com/photo-1597362925123-77861d3fbac7?w=400&h=300&fit=crop',
+  // Colorful Indian spices
+  spices:    'https://images.unsplash.com/photo-1532336414038-cf19250c5757?w=400&h=300&fit=crop',
+  // Cassava / tapioca root
+  tapioca:   'https://images.unsplash.com/photo-1594282418426-c6d71e72b7be?w=400&h=300&fit=crop',
+  // Ripe yellow-orange mangoes
+  mango:     'https://images.unsplash.com/photo-1601493700631-2b16ec4b4716?w=400&h=300&fit=crop',
+  // Whole green spiky jackfruit
+  jackfruit: 'https://images.unsplash.com/photo-1563746924237-f4471866e080?w=400&h=300&fit=crop',
+  // Coconut oil — clear golden oil
+  oil:       'https://images.unsplash.com/photo-1611001897293-a18fcf24cf67?w=400&h=300&fit=crop',
+  // Colorful handloom fabric / weaving
+  fabric:    'https://images.unsplash.com/photo-1610030469983-98e550d6193c?w=400&h=300&fit=crop',
+  // Clay / terracotta pottery
+  pottery:   'https://images.unsplash.com/photo-1565193566173-7a0ee3dbe261?w=400&h=300&fit=crop',
+  // Indian pickle / achar in jar
+  achar:     'https://images.unsplash.com/photo-1596797038530-2c107229654b?w=400&h=300&fit=crop',
+};
+
+// Fallback image URLs (used if primary fails)
+const PRODUCT_IMAGES_FALLBACK = {
+  rice:      'https://images.unsplash.com/photo-1586201375761-83865001e31c?w=400&h=300&fit=crop',
+  coconut:   'https://images.unsplash.com/photo-1502741224143-90386d7f8c82?w=400&h=300&fit=crop',
+  banana:    'https://images.unsplash.com/photo-1571771894821-ce9b6c11b08e?w=400&h=300&fit=crop',
+  fish:      'https://images.unsplash.com/photo-1510130387422-82bed34b37e9?w=400&h=300&fit=crop',
+  vegetable: 'https://images.unsplash.com/photo-1540420773420-3366772f4999?w=400&h=300&fit=crop',
+  spices:    'https://images.unsplash.com/photo-1596040033229-a9821ebd058d?w=400&h=300&fit=crop',
+  tapioca:   'https://images.unsplash.com/photo-1624358841579-9ed7e7ef1ac1?w=400&h=300&fit=crop',
+  mango:     'https://images.unsplash.com/photo-1553279768-865429fa0078?w=400&h=300&fit=crop',
+  jackfruit: 'https://images.unsplash.com/photo-1600891964599-f61ba0e24092?w=400&h=300&fit=crop',
+  oil:       'https://images.unsplash.com/photo-1474979266404-7eaacbcd87c5?w=400&h=300&fit=crop',
+  fabric:    'https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=400&h=300&fit=crop',
+  pottery:   'https://images.unsplash.com/photo-1493106641515-5b9c4a91b9ce?w=400&h=300&fit=crop',
+  achar:     'https://images.unsplash.com/photo-1631452180519-c014fe946bc7?w=400&h=300&fit=crop',
+};
+
+// Emoji placeholder per product type (shown if both URLs fail)
+const PRODUCT_EMOJI = {
+  rice:'🌾', coconut:'🥥', banana:'🍌', fish:'🐠', vegetable:'🥦',
+  spices:'🌶️', tapioca:'🍠', mango:'🥭', jackfruit:'🍈', oil:'🫙',
+  fabric:'🧵', pottery:'🏺', achar:'🫙',
+};
+
+function imgSrc(key) { return PRODUCT_IMAGES[key] || ''; }
+function imgFb(key)  { return PRODUCT_IMAGES_FALLBACK[key] || ''; }
+function imgEmoji(key){ return PRODUCT_EMOJI[key] || '📦'; }
+
+// Robust image tag builder with primary → fallback → emoji
+function productImg(key, cls, alt) {
+  const primary = imgSrc(key);
+  const fallback = imgFb(key);
+  const emoji    = imgEmoji(key);
+  if (!primary) return `<div class="${cls}-placeholder" style="display:flex">${emoji}</div>`;
+  return `<img class="${cls}" src="${primary}" alt="${alt}" loading="lazy"
+    onerror="if(this.dataset.tried){this.style.display='none';var ph=document.createElement('div');ph.className='${cls}-placeholder';ph.style.display='flex';ph.textContent='${emoji}';this.parentNode.insertBefore(ph,this);}else{this.dataset.tried=1;this.src='${fallback}';}">`;
+}
+
+const IMG_PICKER_OPTIONS = [
+  {key:'rice',     label:'Rice 🌾'},
+  {key:'coconut',  label:'Coconut 🥥'},
+  {key:'banana',   label:'Banana 🍌'},
+  {key:'fish',     label:'Fish 🐠'},
+  {key:'vegetable',label:'Veggies 🥦'},
+  {key:'spices',   label:'Spices 🌶️'},
+  {key:'tapioca',  label:'Tapioca'},
+  {key:'mango',    label:'Mango 🥭'},
+  {key:'oil',      label:'Oil'},
+  {key:'achar',    label:'Achar 🫙'},
+  {key:'fabric',   label:'Fabric 🧵'},
+  {key:'pottery',  label:'Crafts 🎨'},
+  {key:'jackfruit',label:'Jackfruit'},
+];
+
+// ✅ UPDATED: Added Achar products for both seller and buyer listings
+let STORE_PRODUCTS = [
+  {id:1,  name:'Organic Rice',         price:42,  stock:80,  cat:'🌾 Farming',            imgKey:'rice',      seller:'Radha Menon',    badge:'Fresh',   sellerUpi:'radha@upi'},
+  {id:2,  name:'Coconut Oil',          price:220, stock:30,  cat:'🥥 Coconut',            imgKey:'oil',       seller:'Latha Krishnan', badge:'Organic', sellerUpi:'latha@upi'},
+  {id:3,  name:'Fresh Vegetables',     price:30,  stock:50,  cat:'🍚 Food Products',       imgKey:'vegetable', seller:'Meera Rajan',    badge:'Fresh',   sellerUpi:'meera@upi'},
+  {id:4,  name:'Kerala Spices Mix',    price:180, stock:20,  cat:'🍚 Food Products',       imgKey:'spices',    seller:'Suma Varma',     badge:'Hot',     sellerUpi:'suma@upi'},
+  {id:5,  name:'Fresh Banana',         price:35,  stock:100, cat:'🌾 Farming',            imgKey:'banana',    seller:'Priya Nair',     badge:'Fresh',   sellerUpi:'priya@upi'},
+  {id:6,  name:'Tapioca (Kappa)',      price:25,  stock:60,  cat:'🌾 Farming',            imgKey:'tapioca',   seller:'Radha Menon',    badge:'',        sellerUpi:'radha@upi'},
+  {id:7,  name:'Handloom Fabric',      price:350, stock:15,  cat:'🧵 Tailoring',          imgKey:'fabric',    seller:'Sunitha Pillai', badge:'',        sellerUpi:'sunitha@upi'},
+  {id:8,  name:'Kerala Jackfruit',     price:60,  stock:25,  cat:'🌾 Farming',            imgKey:'jackfruit', seller:'Latha Krishnan', badge:'Fresh',   sellerUpi:'latha@upi'},
+  {id:9,  name:'Fresh Fish',           price:150, stock:20,  cat:'🐠 Fish & Seafood',     imgKey:'fish',      seller:'Thomas Varkey',  badge:'Fresh',   sellerUpi:'thomas@upi'},
+  {id:10, name:'Clay Pottery',         price:280, stock:8,   cat:'🎨 Handicrafts',        imgKey:'pottery',   seller:'Sunitha Pillai', badge:'',        sellerUpi:'sunitha@upi'},
+  // ✅ NEW Achar products
+  {id:11, name:'Mango Achar',          price:120, stock:40,  cat:'🫙 Pickles & Preserves', imgKey:'achar',     seller:'Radha Menon',    badge:'Hot',     sellerUpi:'radha@upi'},
+  {id:12, name:'Kerala Mixed Pickle',  price:95,  stock:35,  cat:'🫙 Pickles & Preserves', imgKey:'achar',     seller:'Meera Rajan',    badge:'Organic', sellerUpi:'meera@upi'},
+];
+
+// ✅ Updated categories with Pickles
+const CATEGORIES = ['All','🌾 Farming','🍚 Food Products','🥥 Coconut','🧵 Tailoring','🎨 Handicrafts','🐠 Fish & Seafood','🫙 Pickles & Preserves'];
+let activeCategory = 'All';
+let searchQuery = '';
+let selectedImgKey = 'rice';
+
+/* ═══════════════════════════════════
+   USERS & AUTH
+═══════════════════════════════════ */
+const DEMO_USERS = {
+  seller: [
+    {name:'Radha Menon',   av:'👩‍🌾', role:'🌾 Farmer · Palakkad',       upi:'radha.menon@upi'},
+    {name:'Latha Krishnan',av:'👩‍🍳', role:'🥥 Food Products · Thrissur', upi:'latha.krishnan@upi'},
+    {name:'Sunitha Pillai',av:'👗',  role:'🧵 Tailoring · Trivandrum',   upi:'sunitha.pillai@upi'},
+  ],
+  buyer: [
+    {name:'Arjun Kumar',   av:'👨',  role:'🛒 Buyer · Ernakulam',        upi:'arjun.kumar@upi'},
+    {name:'Divya Thomas',  av:'👩',  role:'🛒 Buyer · Kochi',            upi:'divya.thomas@upi'},
+  ]
+};
+
+let currentUser = null, currentRole = 'seller';
+let walletBalance = 4250;
+
+function pickRole(role) {
+  currentRole = role;
+  document.getElementById('rc-seller').classList.toggle('sel', role==='seller');
+  document.getElementById('rc-buyer').classList.toggle('sel', role==='buyer');
+  renderDemoList();
+}
+
+function renderDemoList() {
+  const list = DEMO_USERS[currentRole] || [];
+  document.getElementById('demoList').innerHTML = list.map(u => `
+    <div class="demo-btn" onclick="demoLogin('${u.name}','${u.av}','${u.role}','${u.upi}')">
+      <div class="du-av" style="background:${currentRole==='seller'?'rgba(74,158,98,.15)':'var(--buyer-lt)'}">${u.av}</div>
+      <div class="du-info"><div class="du-name">${u.name}</div><div class="du-role">${u.role}</div></div>
+      <span style="color:var(--soft)">→</span>
+    </div>`).join('');
+}
+
+function switchTab(t) {
+  ['in','reg'].forEach(x => {
+    document.getElementById('lt-'+x).classList.toggle('on',x===t);
+    document.getElementById('lf-'+x).style.display = x===t?'block':'none';
+  });
+}
+
+let loginListening=false, loginRecog=null;
+function toggleLoginMic() {
+  if (loginListening) { stopLoginMic(); return; }
+  const SR = window.SpeechRecognition||window.webkitSpeechRecognition;
+  if (!SR) { speak('Voice not available.'); return; }
+  loginListening = true;
+  const btn = document.getElementById('loginMic');
+  btn.classList.add('active'); btn.textContent='⏹';
+  speak('Please speak your name.');
+  loginRecog = new SR(); loginRecog.lang='en-IN'; loginRecog.continuous=false; loginRecog.interimResults=false;
+  loginRecog.onresult = e => {
+    const t = e.results[0][0].transcript.trim();
+    document.getElementById('l-name').value = t;
+    speak('I heard ' + t + '. Now tap sign in.');
+    stopLoginMic();
+  };
+  loginRecog.onerror = () => stopLoginMic();
+  loginRecog.onend = () => stopLoginMic();
+  try { loginRecog.start(); } catch(e) { stopLoginMic(); }
+}
+function stopLoginMic() {
+  loginListening=false;
+  if(loginRecog){try{loginRecog.stop();}catch(e){}}
+  const b=document.getElementById('loginMic');
+  if(b){b.classList.remove('active');b.textContent='🎙️';}
+}
+
+function doLogin() {
+  const name = document.getElementById('l-name').value.trim();
+  if (!name) { speak('Please enter your name.'); return; }
+  const matched = (DEMO_USERS[currentRole]||[]).find(u=>u.name.toLowerCase().includes(name.toLowerCase()));
+  const user = matched || {name, av:currentRole==='seller'?'👩‍🌾':'🛒', role:'Kudumbashree Member', upi:name.replace(/\s+/g,'.')+'@upi'};
+  loginSuccess(user, currentRole);
+}
+function doRegister() {
+  const name=document.getElementById('r-name').value.trim();
+  const phone=document.getElementById('r-phone').value.trim();
+  if(!name||!phone){speak('Please enter name and phone.');return;}
+  loginSuccess({name,av:currentRole==='seller'?'👩‍🌾':'🛒',role:document.getElementById('r-biz').value||'Kudumbashree Member',upi:phone+'@upi'},currentRole);
+}
+function demoLogin(name,av,role,upi) { loginSuccess({name,av,role,upi},currentRole); }
+
+function loginSuccess(user, role) {
+  currentUser = {...user, role_type: role};
+  const upiId = user.upi || (user.name.replace(/\s+/g,'.')+'@upi');
+
+  document.getElementById('mainNav').classList.add('visible');
+  document.getElementById('mainBnav').classList.add('visible');
+
+  const badge = document.getElementById('roleBadge');
+  badge.textContent = role==='seller'?'🌾 Seller':'🛒 Buyer';
+  badge.className = 'role-badge ' + role;
+
+  if (role==='buyer') {
+    document.getElementById('bn-main-ico').textContent='🛒';
+    document.getElementById('bn-main-lbl').textContent='SHOP';
+    document.getElementById('bn-share').style.display='none';
+    document.getElementById('np-main').textContent='Shop';
+  } else {
+    document.getElementById('bn-main-ico').textContent='🎙️';
+    document.getElementById('bn-main-lbl').textContent='SELL';
+    document.getElementById('np-main').textContent='Dashboard';
+  }
+
+  document.getElementById('navAv').textContent = user.av||'👩';
+  document.getElementById('navUn').textContent  = user.name.split(' ')[0];
+  document.getElementById('wAv').textContent = user.av||'👩';
+  document.getElementById('wName').textContent = 'Hello, '+user.name.split(' ')[0]+'! 👋';
+  document.getElementById('wRole').textContent = user.role||'Kudumbashree Member';
+
+  if (role==='buyer') {
+    document.getElementById('fc-store-title').textContent='Browse Market';
+    document.getElementById('fc-store-ml').textContent='ഉൽ‌പ്പന്ന ചന്ത';
+    document.getElementById('fc-store-desc').textContent='Browse fresh products from local Kudumbashree sellers.';
+  }
+
+  document.getElementById('upiIdDisplay').textContent = upiId;
+  document.getElementById('qrLabel').textContent = upiId;
+  document.getElementById('sdDate') && (document.getElementById('sdDate').textContent = '📅 '+new Date().toLocaleDateString('en-IN',{weekday:'long',year:'numeric',month:'long',day:'numeric'}));
+
+  generateQR();
+  renderTransactions();
+  renderMyProducts();
+  renderBuyerMarket();
+
+  go('home');
+  setTimeout(()=>speak('Welcome to Swaram, '+user.name.split(' ')[0]+'! You are signed in as a '+role+'. How can I help you today?'),600);
+}
+
+function logout() {
+  currentUser=null; window.speechSynthesis&&window.speechSynthesis.cancel();
+  document.getElementById('mainNav').classList.remove('visible');
+  document.getElementById('mainBnav').classList.remove('visible');
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('on'));
+  document.getElementById('pg-login').classList.add('on');
+  speak('Signed out. See you again!');
+}
+
+/* ═══════════════════════════════════
+   ROUTER
+═══════════════════════════════════ */
+const ALL_PAGES=['login','home','main','upi','share','impact'];
+function go(name) {
+  ALL_PAGES.forEach(id=>{
+    document.getElementById('pg-'+id)?.classList.remove('on');
+    document.getElementById('np-'+id)?.classList.remove('on');
+    document.getElementById('bn-'+id)?.classList.remove('on');
+  });
+  document.getElementById('pg-'+name)?.classList.add('on');
+  document.getElementById('np-'+name)?.classList.add('on');
+  document.getElementById('bn-'+name)?.classList.add('on');
+
+  if (name==='main' && currentUser) {
+    const isBuyer = currentUser.role_type==='buyer';
+    document.getElementById('seller-view').style.display = isBuyer?'none':'block';
+    document.getElementById('buyer-view').style.display  = isBuyer?'block':'none';
+    if (isBuyer) { renderBuyerMarket(); }
+    else { renderMyProducts(); }
+  }
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+/* ═══════════════════════════════════
+   VOICE SYSTEM
+═══════════════════════════════════ */
+function speak(text, cb) {
+  if(!window.speechSynthesis)return;
+  window.speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(text);
+  u.lang='en-IN'; u.rate=0.92; u.pitch=1.05;
+  const voices=window.speechSynthesis.getVoices();
+  const v=voices.find(v=>v.lang==='en-IN')||voices.find(v=>v.lang.startsWith('en'));
+  if(v)u.voice=v;
+  document.getElementById('vtxt').textContent=text.length>60?text.substring(0,57)+'…':text;
+  document.getElementById('vt').classList.add('show');
+  u.onend=()=>{document.getElementById('vt').classList.remove('show');cb&&cb()};
+  u.onerror=()=>{document.getElementById('vt').classList.remove('show')};
+  window.speechSynthesis.speak(u);
+}
+window.speechSynthesis&&(window.speechSynthesis.onvoiceschanged=()=>{});
+
+let listening=false, recog=null;
+function toggleMic(){listening?stopMic():startMic();}
+
+function startMic(){
+  window.speechSynthesis&&window.speechSynthesis.cancel();
+  document.getElementById('vt').classList.remove('show');
+  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+  if(!SR){setMicSt('⚠️ Voice not supported. Please type.',false);return;}
+  listening=true;
+  document.getElementById('micBtn').classList.add('active');
+  document.getElementById('micBtn').textContent='⏹';
+  document.getElementById('micOuter').classList.add('active');
+  document.getElementById('waves').classList.add('show');
+  setMicSt('🔴 Listening… · കേൾക്കുന്നു…',true);
+  document.getElementById('transcript').innerHTML='<em style="color:var(--leaf)">🎙️ Listening, please speak…</em>';
+
+  function doStart(lang){
+    recog=new SR(); recog.continuous=true; recog.interimResults=true; recog.lang=lang; recog.maxAlternatives=1;
+    recog.onresult=e=>{
+      let interim='',final='';
+      for(let i=e.resultIndex;i<e.results.length;i++){
+        const t=e.results[i][0].transcript;
+        if(e.results[i].isFinal)final+=t; else interim+=t;
+      }
+      if(final){
+        document.getElementById('transcript').innerHTML='<span style="color:var(--forest);font-style:normal;font-weight:600">'+final+'</span>';
+        parseVoice(final);
+      } else if(interim){
+        document.getElementById('transcript').innerHTML='<span style="color:var(--soft);font-style:italic">'+interim+'…</span>';
+      }
+    };
+    recog.onerror=err=>{
+      if(err.error==='language-not-supported'&&lang!=='en-IN'){try{recog.stop();}catch(ex){}setTimeout(()=>doStart('en-IN'),200);return;}
+      if(err.error==='no-speech'||err.error==='aborted')return;
+      stopMic(); setMicSt('⚠️ Tap to try again',false);
+    };
+    recog.onend=()=>{if(listening){try{recog.start();}catch(ex){stopMic();}}};
+    try{recog.start();}catch(e){stopMic();}
+  }
+  setTimeout(()=>doStart('en-IN'),150);
+}
+
+function stopMic(){
+  listening=false;
+  if(recog){recog.onend=null;try{recog.stop();}catch(e){}recog=null;}
+  document.getElementById('micBtn')?.classList.remove('active');
+  const mb=document.getElementById('micBtn'); if(mb)mb.textContent='🎙️';
+  document.getElementById('micOuter')?.classList.remove('active');
+  document.getElementById('waves')?.classList.remove('show');
+  setMicSt('Tap mic · ടാപ്പ് ചെയ്ത് സംസാരിക്കൂ',false);
+}
+function setMicSt(m,live){const el=document.getElementById('micSt');if(el){el.textContent=m;el.className='mic-st'+(live?' live':'');}}
+
+let upiListening=false,upiRecog=null;
+function toggleUpiMic(){
+  if(upiListening){stopUpiMic();return;}
+  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+  if(!SR){speak('Voice not available.');return;}
+  window.speechSynthesis&&window.speechSynthesis.cancel();
+  upiListening=true;
+  const btn=document.getElementById('upiMic'); btn.classList.add('active'); btn.textContent='⏹';
+  speak('Say: Pay amount to name. Or: Receive money.');
+  upiRecog=new SR(); upiRecog.lang='en-IN'; upiRecog.continuous=false; upiRecog.interimResults=false;
+  upiRecog.onresult=e=>{const t=e.results[0][0].transcript;parseUpiVoice(t);};
+  upiRecog.onerror=()=>stopUpiMic();
+  upiRecog.onend=()=>stopUpiMic();
+  setTimeout(()=>{try{upiRecog.start();}catch(e){stopUpiMic();}},200);
+}
+function stopUpiMic(){
+  upiListening=false;if(upiRecog){try{upiRecog.stop();}catch(e){}}
+  const b=document.getElementById('upiMic');if(b){b.classList.remove('active');b.textContent='🎙️';}
+}
+function parseUpiVoice(text){
+  const lower=text.toLowerCase();
+  const payM=lower.match(/(?:pay|send)\s+(\d+)(?:\s+rupees?)?\s+to\s+(\w+)/);
+  if(payM){document.getElementById('uAmt').value=payM[1];document.getElementById('uTo').value=payM[2];speak('Paying '+payM[1]+' rupees to '+payM[2]+'. Tap send to confirm.');return;}
+  const recvM=lower.match(/(?:receive|collect|get)\s+(\d+)/);
+  if(recvM){speak('Showing QR to receive '+recvM[1]+' rupees.');document.querySelector('.qr-card').scrollIntoView({behavior:'smooth'});return;}
+  const nums=(text.match(/\d+/g)||[]).map(Number);
+  if(nums.length>=1){document.getElementById('uAmt').value=nums[0];speak('Amount set to '+nums[0]+' rupees.');}
+  else speak('I did not understand. Please try again.');
+}
+
+let shareListening=false,shareRecog=null;
+function toggleShareMic(){
+  if(shareListening){stopShareMic();return;}
+  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+  if(!SR){speak('Voice not supported.');return;}
+  window.speechSynthesis&&window.speechSynthesis.cancel();
+  shareListening=true;
+  const btn=document.getElementById('shareMic'); btn.classList.add('active'); btn.textContent='⏹';
+  speak('Say your product and price. For example: Rice at 40 rupees per kilo.');
+  shareRecog=new SR(); shareRecog.lang='en-IN'; shareRecog.continuous=false; shareRecog.interimResults=false;
+  shareRecog.onresult=e=>{parseShareVoice(e.results[0][0].transcript);};
+  shareRecog.onerror=()=>stopShareMic(); shareRecog.onend=()=>stopShareMic();
+  setTimeout(()=>{try{shareRecog.start();}catch(e){stopShareMic();}},200);
+}
+function stopShareMic(){
+  shareListening=false;if(shareRecog){try{shareRecog.stop();}catch(e){}}
+  const b=document.getElementById('shareMic');if(b){b.classList.remove('active');b.textContent='🎙️';}
+}
+function parseShareVoice(text){
+  const lower=text.toLowerCase(); const nums=(text.match(/\d+(\.\d+)?/g)||[]).map(Number);
+  let product='';
+  for(const[k,v] of Object.entries(PRODUCT_MAP)){if(lower.includes(k)){product=v;break;}}
+  if(product)document.getElementById('sp-product').value=product;
+  if(nums.length>=1)document.getElementById('sp-price').value='₹'+nums[0]+'/kg';
+  refreshPreview();
+  speak('Product details added. Check the preview and tap send.');
+}
+
+let searchListening=false,searchRecog=null;
+function toggleSearchMic(){
+  if(searchListening){stopSearchMic();return;}
+  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+  if(!SR)return;
+  window.speechSynthesis&&window.speechSynthesis.cancel();
+  searchListening=true;
+  const btn=document.getElementById('searchMic'); btn.classList.add('active');
+  speak('Say the product you are looking for.');
+  searchRecog=new SR(); searchRecog.lang='en-IN'; searchRecog.continuous=false; searchRecog.interimResults=false;
+  searchRecog.onresult=e=>{
+    const t=e.results[0][0].transcript;
+    document.getElementById('searchInput').value=t;
+    filterProducts();
+    speak('Searching for '+t);
+    stopSearchMic();
+  };
+  searchRecog.onerror=()=>stopSearchMic(); searchRecog.onend=()=>stopSearchMic();
+  setTimeout(()=>{try{searchRecog.start();}catch(e){stopSearchMic();}},200);
+}
+function stopSearchMic(){
+  searchListening=false;if(searchRecog){try{searchRecog.stop();}catch(e){}}
+  const b=document.getElementById('searchMic');if(b){b.classList.remove('active');}
+}
+
+/* ═══════════════════════════════════
+   VOICE PARSING
+═══════════════════════════════════ */
+const PRODUCT_MAP={
+  'rice':'Rice','wheat':'Wheat','coconut':'Coconut','fish':'Fish','chicken':'Chicken',
+  'banana':'Banana','tapioca':'Tapioca','jackfruit':'Jackfruit','oil':'Coconut Oil',
+  'milk':'Milk','curd':'Curd','pickle':'Mango Achar','achar':'Mango Achar','snacks':'Snacks',
+  'cloth':'Cloth','saree':'Saree','vegetables':'Vegetables','banana chips':'Banana Chips',
+  'appam':'Appam','puttu':'Puttu','payasam':'Payasam','spices':'Spices','mango':'Mango',
+  'അരി':'Rice','ഗോതമ്പ്':'Wheat','തേങ്ങ':'Coconut','മീൻ':'Fish','അച്ചാർ':'Mango Achar',
+};
+
+function parseVoice(text){
+  const lower=text.toLowerCase(); const nums=(text.match(/\d+(\.\d+)?/g)||[]).map(Number);
+  let product='';
+  for(const[k,v] of Object.entries(PRODUCT_MAP)){if(lower.includes(k)){product=v;break;}}
+  if(product)document.getElementById('iProduct').value=product;
+  if(nums.length>=2){document.getElementById('iQty').value=nums[0];document.getElementById('iPrice').value=nums[1];}
+  else if(nums.length===1){document.getElementById('iPrice').value=nums[0];}
+  if(nums.length>=2)setTimeout(doCalc,500);
+}
+
+/* ═══════════════════════════════════
+   CALCULATION
+═══════════════════════════════════ */
+let lastCalc={};
+function doCalc(){
+  const product=document.getElementById('iProduct').value.trim()||'Product';
+  const qty=parseFloat(document.getElementById('iQty').value)||0;
+  const price=parseFloat(document.getElementById('iPrice').value)||0;
+  if(!qty||!price){shake(document.querySelector('.manual-card'));speak('Please enter quantity and price.');return;}
+  const rev=qty*price, pro=rev*0.3;
+  lastCalc={product,qty,price,rev,pro};
+  document.getElementById('sProduct').textContent=product;
+  document.getElementById('sQty').textContent=qty+' units';
+  document.getElementById('sPrice').textContent='₹'+price+'/unit';
+  document.getElementById('sRevenue').textContent='₹'+fmt(rev);
+  document.getElementById('sProfit').textContent='₹'+fmt(pro);
+  document.getElementById('waBtn').href='https://wa.me/?text='+encodeURIComponent('🌿 *Kudumbashree Business Update*\n\n📦 Product: *'+product+'*\n📊 Sold: '+qty+' units @ ₹'+price+'/unit\n💰 Revenue: ₹'+fmt(rev)+'\n✅ Profit: ₹'+fmt(pro)+'\n\n_Powered by Swaram_');
+  document.getElementById('st-rev').textContent='₹'+fmt(rev);
+  document.getElementById('st-pro').textContent='₹'+fmt(pro);
+  const res=document.getElementById('results');
+  res.classList.remove('show'); void res.offsetWidth; res.classList.add('show');
+  countUp('rRev',rev,'₹'); countUp('rPro',pro,'₹');
+  setTimeout(()=>{res.scrollIntoView({behavior:'smooth',block:'nearest'});
+    speak('Calculation complete. Revenue: '+fmt(rev)+' rupees. Estimated profit: '+fmt(pro)+' rupees.');},200);
+}
+function speakResults(){
+  const b=document.getElementById('spkBtn'); b.classList.add('speaking'); b.textContent='🔊 Reading…';
+  speak('Today you sold '+(lastCalc.qty||0)+' units of '+(lastCalc.product||'product')+
+    ' at '+(lastCalc.price||0)+' rupees each. Revenue: '+fmt(lastCalc.rev||0)+' rupees. Profit: '+fmt(lastCalc.pro||0)+' rupees.',
+    ()=>{b.classList.remove('speaking');b.textContent='🔊 Read aloud';});
+}
+function handleWA(e){if(!lastCalc.product){e.preventDefault();speak('Calculate first.');}}
+
+/* ═══════════════════════════════════
+   EARNINGS
+═══════════════════════════════════ */
+const EARNINGS=[
+  {day:'Mon',ml:'തി',amt:1200,tier:'med'},{day:'Tue',ml:'ചൊ',amt:900,tier:'lo'},
+  {day:'Wed',ml:'ബു',amt:1500,tier:'hi'},{day:'Thu',ml:'വ്യ',amt:1100,tier:'med'},
+  {day:'Fri',ml:'വെ',amt:1800,tier:'hi'},{day:'Sat',ml:'ശ', amt:2200,tier:'hi'},
+  {day:'Sun',ml:'ഞ', amt:650,tier:'lo'},
+];
+let earnOpen=false;
+function toggleEarnings(){
+  earnOpen=!earnOpen;
+  const card=document.getElementById('earnCard'),btn=document.getElementById('earnBtn');
+  if(earnOpen){
+    card.classList.add('show');
+    btn.innerHTML='🔼 Hide · <span style="font-family:\'Noto Sans Malayalam\',sans-serif;font-size:.88rem">മറയ്ക്കൂ</span>';
+    const max=Math.max(...EARNINGS.map(e=>e.amt)),total=EARNINGS.reduce((s,e)=>s+e.amt,0);
+    document.getElementById('earnBars').innerHTML=EARNINGS.map(e=>`
+      <div class="eb-row"><div class="eb-day">${e.day}<br><span class="dm">${e.ml}</span></div>
+      <div class="eb-track"><div class="eb-fill ${e.tier}" id="eb-${e.day}" style="width:0">₹${e.amt.toLocaleString('en-IN')}</div></div></div>`).join('');
+    document.getElementById('earnTotal').textContent='₹'+total.toLocaleString('en-IN');
+    setTimeout(()=>EARNINGS.forEach((e,i)=>setTimeout(()=>{const b=document.getElementById('eb-'+e.day);if(b)b.style.width=(e.amt/max*100)+'%';},i*90)),60);
+    speak('Your total earnings last week were '+fmt(EARNINGS.reduce((s,e)=>s+e.amt,0))+' rupees. Best day was Saturday.');
+    setTimeout(()=>card.scrollIntoView({behavior:'smooth',block:'nearest'}),100);
+  } else {
+    card.classList.remove('show');
+    btn.innerHTML='📅 Last Week · <span style="font-family:\'Noto Sans Malayalam\',sans-serif;font-size:.88rem">കഴിഞ്ഞ ആഴ്ച</span>';
+  }
+}
+function speakEarnings(){speak('Last week earnings: '+EARNINGS.map(e=>e.day+' '+e.amt+' rupees').join(', ')+'. Total: '+fmt(EARNINGS.reduce((s,e)=>s+e.amt,0))+' rupees.');}
+
+/* ═══════════════════════════════════
+   MY PRODUCTS (Seller)
+═══════════════════════════════════ */
+let myProducts = [];
+
+function renderMyProducts(){
+  if(!currentUser) return;
+  const name = currentUser.name;
+  myProducts = STORE_PRODUCTS.filter(p=>p.seller===name);
+  document.getElementById('st-prod').textContent = myProducts.length;
+  const grid=document.getElementById('myProductsGrid');
+  if(!grid)return;
+  if(myProducts.length===0){
+    grid.innerHTML='<div style="grid-column:1/-1;text-align:center;color:var(--soft);font-size:.84rem;padding:20px">No products yet. Tap + Add Product to start selling!</div>';
+    return;
+  }
+  grid.innerHTML=myProducts.map(p=>`
+    <div class="my-prod-card">
+      ${p.badge?`<div class="mpc-badge ${p.badge.toLowerCase()==='out'?'out':''}">${p.badge}</div>`:''}
+      ${productImg(p.imgKey,'mpc-img',p.name)}
+      <div class="mpc-body">
+        <div class="mpc-name">${p.name}</div>
+        <div class="mpc-price">₹${p.price}/unit</div>
+        <div class="mpc-stock">📦 ${p.stock} in stock</div>
+        <div class="mpc-actions">
+          <button class="mpc-act edit" onclick="editProduct(${p.id})">✏️ Edit</button>
+          <button class="mpc-act del" onclick="deleteProduct(${p.id})">🗑️ Remove</button>
+        </div>
+      </div>
+    </div>`).join('');
+}
+
+let addImgSelected='rice';
+function openAddProduct(){
+  document.getElementById('imgPicker').innerHTML = IMG_PICKER_OPTIONS.map(o=>`
+    <div class="img-opt ${o.key==='rice'?'sel':''}" onclick="selectImg(this,'${o.key}')">
+      ${PRODUCT_IMAGES[o.key]
+        ?`<img src="${PRODUCT_IMAGES[o.key]}" alt="${o.label}" style="width:100%;height:100%;object-fit:cover" onerror="if(this.dataset.tried){this.style.display='none';}else{this.dataset.tried=1;this.src='${PRODUCT_IMAGES_FALLBACK[o.key]||''}';}">`
+        :`<div class="emoji-opt">${imgEmoji(o.key)}</div>`}
+    </div>`).join('');
+  addImgSelected='rice';
+  openOverlay('addProdModal');
+}
+function selectImg(el,key){
+  document.querySelectorAll('.img-opt').forEach(e=>e.classList.remove('sel'));
+  el.classList.add('sel'); addImgSelected=key;
+}
+function saveProduct(){
+  const name=document.getElementById('ap-name').value.trim();
+  const price=parseFloat(document.getElementById('ap-price').value)||0;
+  const stock=parseFloat(document.getElementById('ap-stock').value)||0;
+  const cat=document.getElementById('ap-cat').value;
+  if(!name||!price){speak('Please enter product name and price.');return;}
+  const newP={id:Date.now(),name,price,stock,cat,imgKey:addImgSelected,seller:currentUser.name,badge:'Fresh',sellerUpi:currentUser.upi};
+  STORE_PRODUCTS.push(newP);
+  closeOverlay('addProdModal');
+  renderMyProducts();
+  renderBuyerMarket();
+  speak(name+' added to your store successfully!');
+  document.getElementById('ap-name').value='';document.getElementById('ap-price').value='';document.getElementById('ap-stock').value='';
+}
+function editProduct(id){speak('Edit feature coming soon!');}
+function deleteProduct(id){
+  STORE_PRODUCTS=STORE_PRODUCTS.filter(p=>p.id!==id);
+  renderMyProducts(); renderBuyerMarket();
+  speak('Product removed from your store.');
+}
+
+/* ═══════════════════════════════════
+   BUYER MARKETPLACE
+═══════════════════════════════════ */
+let cart = [];
+
+function renderBuyerMarket(){
+  const catScroll=document.getElementById('catScroll');
+  if(catScroll) catScroll.innerHTML=CATEGORIES.map(c=>`
+    <div class="cat-chip-b ${c===activeCategory?'on':''}" onclick="setCategory('${c}')">
+      <span class="cc-ico">${c==='All'?'🌿':c.split(' ')[0]}</span>
+      <span class="cc-lbl">${c==='All'?'All':c.replace(/^[^\s]+\s/,'')}</span>
+    </div>`).join('');
+  filterProducts();
+}
+function setCategory(cat){
+  activeCategory=cat;
+  document.querySelectorAll('.cat-chip-b').forEach(c=>{c.classList.toggle('on',c.querySelector('.cc-lbl').textContent===(cat==='All'?'All':cat.replace(/^[^\s]+\s/,'')));});
+  filterProducts();
+  if(cat!=='All')speak('Showing '+cat.replace(/^[^\s]+\s/,''));
+}
+function filterProducts(){
+  searchQuery=(document.getElementById('searchInput')||{}).value||'';
+  const q=searchQuery.toLowerCase();
+  const filtered=STORE_PRODUCTS.filter(p=>{
+    const catOk=activeCategory==='All'||p.cat===activeCategory;
+    const srchOk=!q||p.name.toLowerCase().includes(q)||p.cat.toLowerCase().includes(q)||p.seller.toLowerCase().includes(q);
+    return catOk&&srchOk;
+  });
+  const grid=document.getElementById('prodGrid');
+  if(!grid)return;
+  if(filtered.length===0){grid.innerHTML='<div style="grid-column:1/-1;text-align:center;color:var(--soft);font-size:.84rem;padding:30px">No products found · ഉൽ‌പ്പന്നം ലഭ്യമല്ല</div>';return;}
+  grid.innerHTML=filtered.map(p=>{
+    const inCart=cart.find(c=>c.id===p.id);
+    const badgeMap={Fresh:'fresh',Organic:'organic',Hot:'hot'};
+    return `<div class="prod-card" onclick="viewProduct(${p.id})">
+      <div class="pc-img-wrap">
+        ${productImg(p.imgKey,'pc-img-wrap-img',p.name)}
+        ${p.badge?`<span class="pc-badge ${badgeMap[p.badge]||''}">${p.badge}</span>`:''}
+        <button class="pc-fav" onclick="toggleFav(event,${p.id})" id="fav-${p.id}">🤍</button>
+      </div>
+      <div class="pc-body">
+        <div class="pc-name">${p.name}</div>
+        <div class="pc-seller">👩‍🌾 ${p.seller}</div>
+        <div class="pc-price">₹${p.price}<span style="font-size:.7rem;font-weight:400;color:var(--soft)">/unit</span></div>
+        <div class="pc-qty">📦 ${p.stock} available</div>
+        <button class="pc-add ${inCart?'added':''}" onclick="addToCart(event,${p.id})" id="cart-btn-${p.id}">
+          ${inCart?'✅ In Cart':'🛒 Add to Cart'}
+        </button>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function viewProduct(id){
+  const p=STORE_PRODUCTS.find(x=>x.id===id);
+  if(!p)return;
+  speak(p.name+' by '+p.seller+'. Price: '+p.price+' rupees. '+p.stock+' available.');
+}
+function toggleFav(e,id){
+  e.stopPropagation();
+  const b=document.getElementById('fav-'+id);
+  if(b){b.textContent=b.textContent==='🤍'?'❤️':'🤍';}
+}
+function addToCart(e,id){
+  e.stopPropagation();
+  const p=STORE_PRODUCTS.find(x=>x.id===id);
+  if(!p)return;
+  const existing=cart.find(c=>c.id===id);
+  if(existing){existing.qty++;} else {cart.push({...p,qty:1});}
+  updateCartBar();
+  filterProducts();
+  speak(p.name+' added to cart.');
+}
+function updateCartBar(){
+  const total=cart.reduce((s,c)=>s+c.price*c.qty,0);
+  const count=cart.reduce((s,c)=>s+c.qty,0);
+  document.getElementById('cartCount').textContent=count;
+  document.getElementById('cartBarTotal').textContent='₹'+fmt(total);
+  const bar=document.getElementById('cartBar');
+  bar.classList.toggle('visible',count>0);
+}
+function renderCartModal(){
+  if(cart.length===0){document.getElementById('cartItems').innerHTML='<p style="text-align:center;color:var(--soft);padding:20px">Cart is empty!</p>';document.getElementById('cartTotal').textContent='₹0';return;}
+  document.getElementById('cartItems').innerHTML=cart.map(c=>`
+    <div class="cart-item">
+      ${productImg(c.imgKey,'ci-img',c.name)}
+      <div class="ci-info">
+        <div class="ci-name">${c.name}</div>
+        <div class="ci-price">₹${c.price} × ${c.qty} = ₹${fmt(c.price*c.qty)}</div>
+        <div class="ci-qty-row">
+          <button class="qty-btn" onclick="cartQty(${c.id},-1)">−</button>
+          <span class="qty-val">${c.qty}</span>
+          <button class="qty-btn" onclick="cartQty(${c.id},1)">+</button>
+        </div>
+      </div>
+      <button class="ci-del" onclick="removeCart(${c.id})">🗑️</button>
+    </div>`).join('');
+  const total=cart.reduce((s,c)=>s+c.price*c.qty,0);
+  document.getElementById('cartTotal').textContent='₹'+fmt(total);
+}
+function cartQty(id,delta){const c=cart.find(x=>x.id===id);if(!c)return;c.qty+=delta;if(c.qty<=0)cart=cart.filter(x=>x.id!==id);updateCartBar();renderCartModal();filterProducts();}
+function removeCart(id){cart=cart.filter(x=>x.id!==id);updateCartBar();renderCartModal();filterProducts();}
+function checkoutCart(){
+  const total=cart.reduce((s,c)=>s+c.price*c.qty,0);
+  if(total===0)return;
+  closeOverlay('cartModal');
+  document.getElementById('uAmt').value=total;
+  document.getElementById('uNote').value='Kudumbashree Market purchase';
+  go('upi');
+  speak('Total cart amount is '+fmt(total)+' rupees. Complete your UPI payment on this page.');
+}
+
+/* ═══════════════════════════════════
+   UPI PAYMENTS
+═══════════════════════════════════ */
+let selUpiApp='GPay', walletBal=4250;
+const MOCK_TXNS=[
+  {type:'cr',ico:'💰',name:'Meera Rajan',note:'Rice payment',time:'Today 2:30 PM',amt:'+₹400'},
+  {type:'dr',ico:'🛒',name:'Market Stock',note:'Purchase',time:'Today 10:15 AM',amt:'-₹1200'},
+  {type:'cr',ico:'💰',name:'Suma Varma',note:'Coconut oil',time:'Yesterday 5:00 PM',amt:'+₹300'},
+  {type:'dr',ico:'🏦',name:'Bank Transfer',note:'Savings',time:'Yesterday 9:00 AM',amt:'-₹500'},
+  {type:'cr',ico:'💰',name:'Priya Nair',note:'Mango Achar',time:'2 days ago',amt:'+₹180'},
+];
+function selAmt(el,amt){document.querySelectorAll('.qa').forEach(c=>c.classList.remove('sel'));el.classList.add('sel');if(amt>0)document.getElementById('uAmt').value=amt;else{document.getElementById('uAmt').value='';document.getElementById('uAmt').focus();}}
+function clearQA(){document.querySelectorAll('.qa').forEach(c=>c.classList.remove('sel'));}
+function selApp(el,app){document.querySelectorAll('.upi-app').forEach(b=>b.classList.remove('sel'));el.classList.add('sel');selUpiApp=app;}
+function doUpiPay(){
+  const to=document.getElementById('uTo').value.trim();
+  const amt=parseFloat(document.getElementById('uAmt').value)||0;
+  const note=document.getElementById('uNote').value.trim();
+  if(!to){speak('Please enter recipient.');return;}
+  if(!amt){speak('Please enter amount.');return;}
+  if(amt>walletBal){speak('Insufficient balance. You have '+fmt(walletBal)+' rupees.');return;}
+  speak('Processing payment of '+amt+' rupees to '+to+' via '+selUpiApp+'. Please wait.');
+  setTimeout(()=>{
+    walletBal-=amt;
+    document.getElementById('walBal').textContent='₹'+walletBal.toLocaleString('en-IN');
+    MOCK_TXNS.unshift({type:'dr',ico:'💸',name:to,note:note||'UPI Transfer',time:'Just now',amt:'-₹'+fmt(amt)});
+    renderTransactions();
+    document.getElementById('pm-amt').textContent='₹'+fmt(amt);
+    document.getElementById('pm-to').textContent=to;
+    document.getElementById('pm-app').textContent=selUpiApp;
+    document.getElementById('pm-ref').textContent='SWRM'+Date.now().toString().slice(-8);
+    openOverlay('upiModal');
+    speak('Payment successful! '+amt+' rupees sent to '+to+'.');
+    document.getElementById('uTo').value='';document.getElementById('uAmt').value='';document.getElementById('uNote').value='';
+    document.querySelectorAll('.qa').forEach(c=>c.classList.remove('sel'));
+    cart=[]; updateCartBar();
+  },1800);
+}
+function speakBalance(){speak('Your wallet balance is '+walletBal.toLocaleString('en-IN')+' rupees. UPI ID: '+(document.getElementById('upiIdDisplay').textContent||'kudumbashree at UPI'));}
+function speakReceive(){speak('To receive payment, show your QR code to the buyer. Ask them to scan with Google Pay, PhonePe or any UPI app. Money will arrive instantly.');}
+function renderTransactions(){
+  const el=document.getElementById('txnList');
+  if(!el)return;
+  el.innerHTML=MOCK_TXNS.map(t=>`
+    <div class="txn-row">
+      <div class="txn-ico ${t.type}">${t.ico}</div>
+      <div class="txn-info"><div class="txn-name">${t.name}</div><div class="txn-note">${t.note}</div></div>
+      <div style="text-align:right"><div class="txn-amt ${t.type}">${t.amt}</div><div class="txn-time">${t.time}</div></div>
+    </div>`).join('');
+}
+function generateQR(){
+  const g=document.getElementById('qrGrid');if(!g)return;
+  const cells=Array.from({length:49},(_,i)=>Math.random()>.5);
+  [0,1,2,3,4,5,6,7,14,42,43,44,45,46,47,48].forEach(i=>cells[i]=true);
+  g.innerHTML=cells.map(c=>`<div class="qr-cell" style="background:${c?'#0f3d1f':'transparent'};border-radius:${c?'2px':'0'}"></div>`).join('');
+}
+
+/* ═══════════════════════════════════
+   SHARE PAGE
+═══════════════════════════════════ */
+let shareCat='🌾 Farming';
+function selChip(el,cat){document.querySelectorAll('.chip').forEach(c=>c.classList.remove('on'));el.classList.add('on');shareCat=cat;refreshPreview();}
+function refreshPreview(){
+  const p=document.getElementById('sp-product').value.trim();
+  const pr=document.getElementById('sp-price').value.trim();
+  const st=document.getElementById('sp-stock').value.trim();
+  const co=document.getElementById('sp-contact').value.trim();
+  const no=document.getElementById('sp-note').value.trim();
+  if(!p){document.getElementById('waPreview').textContent='Fill product name to see preview…';return;}
+  const msg=`🌿 *Hello! ${shareCat} Available!*\n\n✅ *${p}*\n`+(pr?`💰 ${pr}\n`:'')+( st?`📦 ${st}\n`:'')+( co?`📞 ${co}\n`:'')+( no?`\nℹ️ ${no}\n`:'')+`\n_Kudumbashree Certified ✅_\n_കുടുംബശ്രീ ഉൽ‌പ്പന്നം 🌿_`;
+  document.getElementById('waPreview').textContent=msg;
+  document.getElementById('shareWaBtn').href='https://wa.me/?text='+encodeURIComponent(msg);
+}
+function sendShare(e){if(!document.getElementById('sp-product').value.trim()){e.preventDefault();speak('Enter the product name first.');}}
+
+/* ═══════════════════════════════════
+   UTILS
+═══════════════════════════════════ */
+function openOverlay(id){
+  const el=document.getElementById(id);el.classList.add('open');
+  if(id==='cartModal')renderCartModal();
+}
+function closeOverlay(id){document.getElementById(id).classList.remove('open');}
+function fmt(n){return Math.round(n).toLocaleString('en-IN');}
+function countUp(id,target,prefix){
+  const el=document.getElementById(id);let cur=0;const step=target/35;
+  const t=setInterval(()=>{cur=Math.min(cur+step,target);el.textContent=prefix+fmt(cur);if(cur>=target)clearInterval(t);},28);
+}
+function shake(el){el.style.transition='none';el.style.transform='translateX(-8px)';setTimeout(()=>{el.style.transition='transform .4s cubic-bezier(.36,.07,.19,.97)';el.style.transform='translateX(0)';},50);}
+function speakWelcome(){
+  const n=currentUser?currentUser.name.split(' ')[0]:'friend';
+  const r=currentUser?.role_type||'user';
+  speak('Hello '+n+'! Welcome to Swaram. You are signed in as a '+r+'. '+(r==='seller'?'You can manage your sales, add products, and track earnings.':'You can browse fresh products from local Kudumbashree sellers and pay via UPI.'));
+}
+
+refreshPreview();
+pickRole('seller');
+window.addEventListener('load',()=>{setTimeout(()=>speak('Welcome to Swaram, the Kudumbashree Digital Bridge. Please choose your role and sign in.'),800);});
+</script>
+</body>
+</html>
